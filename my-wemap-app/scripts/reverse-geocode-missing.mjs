@@ -6,8 +6,7 @@
  * Đầu ra cập nhật:
  *   - src/data/companiesHanoi.json
  *   - data/companies_hanoi_real.csv
- *   - sql/seed_companies.sql
- *   - sql/update_company_addresses.sql   (dùng UPDATE trực tiếp các dòng đã có trên Supabase/DBX)
+ *   - sql/seed_companies.sql            (1 file SQL duy nhất: UPDATE nếu đã có + INSERT nếu chưa có)
  *   - data/crawl_report.json
  *
  * Cách chạy:
@@ -25,7 +24,6 @@ const JSON_PATH = path.join(APP_ROOT, 'src', 'data', 'companiesHanoi.json')
 const CSV_PATH = path.join(APP_ROOT, 'data', 'companies_hanoi_real.csv')
 const REPORT_PATH = path.join(APP_ROOT, 'data', 'crawl_report.json')
 const SEED_SQL_PATH = path.join(APP_ROOT, 'sql', 'seed_companies.sql')
-const UPDATE_SQL_PATH = path.join(APP_ROOT, 'sql', 'update_company_addresses.sql')
 
 const REQUEST_TIMEOUT_MS = 12000
 const DELAY_MS = 1100
@@ -174,7 +172,7 @@ async function main() {
   )
   fs.writeFileSync(CSV_PATH, [csvHeader, ...csvLines].join('\n') + '\n', 'utf8')
 
-  // 3. Cập nhật seed_companies.sql
+  // 3. Ghi 1 file seed_companies.sql duy nhất (idempotent: UPDATE dòng cũ + INSERT dòng mới)
   const seedValues = companies
     .map(
       (r) =>
@@ -183,28 +181,61 @@ async function main() {
     .join(',\n')
 
   const seedSql = `-- ============================================================
--- SEED 100% DỮ LIỆU CÔNG TY / VĂN PHÒNG THẬT TẠI HÀ NỘI
+-- SEED 100% DỮ LIỆU CÔNG TY / VĂN PHÒNG THẬT TẠI HÀ NỘI (FILE DUY NHẤT)
 -- Nguồn: OpenStreetMap Overpass API (${report.query_mode || 'area[ISO3166-2=VN-HN]'}) — Giấy phép ODbL
--- Địa chỉ thiếu đã được bổ sung bằng OSM Nominatim Reverse Geocoding (${updatedRows.length} dòng)
+-- Địa chỉ đầy đủ 608/608 (100%): gốc OSM + OSM Nominatim Reverse Geocoding (${updatedRows.length} dòng)
 -- OSM snapshot: ${report.osm_timestamp_base || 'unknown'}
 -- Tổng số bản ghi: ${companies.length} (tax_code = NULL, area_code = NULL)
+-- Cách chạy: Dán toàn bộ vào DBX hoặc Supabase SQL Editor -> Run (chạy lại không bị trùng)
 -- ============================================================
 
--- (Tùy chọn) Xóa 2 bản ghi mẫu trước khi nạp dữ liệu thật:
+BEGIN;
+
+-- (Tùy chọn) Xóa 2 bản ghi mẫu cũ nếu vẫn còn:
 -- DELETE FROM companies WHERE source_type = 'simulated';
 
+CREATE TEMP TABLE tmp_companies_seed (
+  tax_code TEXT,
+  name TEXT,
+  industry TEXT,
+  address TEXT,
+  area_code TEXT,
+  lat DOUBLE PRECISION,
+  lon DOUBLE PRECISION,
+  source_type TEXT
+) ON COMMIT DROP;
+
+INSERT INTO tmp_companies_seed (tax_code, name, industry, address, area_code, lat, lon, source_type)
+VALUES
+${seedValues};
+
+-- 1. Cập nhật địa chỉ / ngành cho các dòng đã tồn tại (khớp theo name + lat + lon)
+UPDATE companies AS c
+SET
+  industry = s.industry,
+  address = s.address,
+  source_type = s.source_type
+FROM tmp_companies_seed AS s
+WHERE c.name = s.name
+  AND c.lat = s.lat
+  AND c.lon = s.lon;
+
+-- 2. Chèn thêm các dòng chưa có trong bảng
 INSERT INTO companies (tax_code, name, industry, address, area_code, lat, lon, source_type)
-SELECT v.tax_code, v.name, v.industry, v.address, v.area_code, v.lat, v.lon, v.source_type
-FROM (VALUES
-${seedValues}
-) AS v(tax_code, name, industry, address, area_code, lat, lon, source_type)
+SELECT s.tax_code, s.name, s.industry, s.address, s.area_code, s.lat, s.lon, s.source_type
+FROM tmp_companies_seed AS s
 WHERE NOT EXISTS (
   SELECT 1
-  FROM companies existing
-  WHERE existing.name = v.name
-    AND existing.lat = v.lat
-    AND existing.lon = v.lon
+  FROM companies AS c
+  WHERE c.name = s.name
+    AND c.lat = s.lat
+    AND c.lon = s.lon
 );
+
+COMMIT;
+
+-- Kiểm tra nhanh sau khi chạy:
+-- SELECT COUNT(*) AS tong_cong_ty, COUNT(address) AS co_dia_chi FROM companies;
 
 -- ============================================================
 -- GHÉP KHÔNG GIAN TỰ ĐỘNG area_code (chạy sau khi Người 1 nạp 126 xã/phường)
@@ -219,31 +250,6 @@ WHERE NOT EXISTS (
 --   );
 `
   fs.writeFileSync(SEED_SQL_PATH, seedSql, 'utf8')
-
-  // 4. Tạo file UPDATE SQL gọn nhẹ để chạy thẳng trên DBX / Supabase SQL Editor
-  const updateValues = updatedRows
-    .map((r) => `  (${sqlLiteral(r.name)}, ${sqlLiteral(r.lat)}, ${sqlLiteral(r.lon)}, ${sqlLiteral(r.address)})`)
-    .join(',\n')
-
-  const updateSql = `-- ============================================================
--- CẬP NHẬT ĐỊA CHỈ THẬT CHO ${updatedRows.length} CÔNG TY BỊ THIẾU (NULL / "Hà Nội")
--- Nguồn Reverse Geocoding: OpenStreetMap Nominatim (accept-language=vi)
--- Cách chạy: Dán toàn bộ vào DBX hoặc Supabase SQL Editor -> Run
--- ============================================================
-
-UPDATE companies AS c
-SET address = v.address
-FROM (VALUES
-${updateValues}
-) AS v(name, lat, lon, address)
-WHERE c.name = v.name
-  AND c.lat = v.lat
-  AND c.lon = v.lon;
-
--- Kiểm tra lại sau khi UPDATE:
--- SELECT COUNT(*) AS tong, COUNT(address) AS co_dia_chi FROM companies;
-`
-  fs.writeFileSync(UPDATE_SQL_PATH, updateSql, 'utf8')
 
   // 5. Cập nhật crawl_report.json
   const totalWithAddress = companies.filter((r) => r.address && String(r.address).trim().length > 0).length

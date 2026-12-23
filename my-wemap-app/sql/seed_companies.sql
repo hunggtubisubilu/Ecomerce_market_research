@@ -1,17 +1,30 @@
 -- ============================================================
--- SEED 100% DỮ LIỆU CÔNG TY / VĂN PHÒNG THẬT TẠI HÀ NỘI
+-- SEED 100% DỮ LIỆU CÔNG TY / VĂN PHÒNG THẬT TẠI HÀ NỘI (FILE DUY NHẤT)
 -- Nguồn: OpenStreetMap Overpass API (area[ISO3166-2=VN-HN]) — Giấy phép ODbL
--- Địa chỉ thiếu đã được bổ sung bằng OSM Nominatim Reverse Geocoding (154 dòng)
+-- Địa chỉ đầy đủ 608/608 (100%): 454 gốc OSM + 154 OSM Nominatim Reverse Geocoding
 -- OSM snapshot: 2026-12-23T09:02:55Z
 -- Tổng số bản ghi: 608 (tax_code = NULL, area_code = NULL)
+-- Cách chạy: Dán toàn bộ vào DBX hoặc Supabase SQL Editor -> Run (chạy lại không bị trùng)
 -- ============================================================
 
--- (Tùy chọn) Xóa 2 bản ghi mẫu trước khi nạp dữ liệu thật:
+BEGIN;
+
+-- (Tùy chọn) Xóa 2 bản ghi mẫu cũ nếu vẫn còn:
 -- DELETE FROM companies WHERE source_type = 'simulated';
 
-INSERT INTO companies (tax_code, name, industry, address, area_code, lat, lon, source_type)
-SELECT v.tax_code, v.name, v.industry, v.address, v.area_code, v.lat, v.lon, v.source_type
-FROM (VALUES
+CREATE TEMP TABLE tmp_companies_seed (
+  tax_code TEXT,
+  name TEXT,
+  industry TEXT,
+  address TEXT,
+  area_code TEXT,
+  lat DOUBLE PRECISION,
+  lon DOUBLE PRECISION,
+  source_type TEXT
+) ON COMMIT DROP;
+
+INSERT INTO tmp_companies_seed (tax_code, name, industry, address, area_code, lat, lon, source_type)
+VALUES
   (NULL, 'BĐS Vượng Gia Phát', 'Bất động sản - Xây dựng', '24, Đường Thiên Nga 2, Phân khu Tinh Hoa, Global Gate, Đông Anh, Hà Nội', NULL, 21.094625, 105.858524, 'actual'),
   (NULL, 'Chi nhánh Công ty HUDS - Xí nghiệp 1', 'Bất động sản - Xây dựng', 'Phố Trần Nguyên Đán, Phương Liệt, Phường Phương Liệt, Hà Nội', NULL, 20.987257, 105.830744, 'actual'),
   (NULL, 'Công ty Cổ phần Đầu tư phát triển nhà và đô thị HUD6', 'Bất động sản - Xây dựng', 'Phố Nguyễn Cao Luyện, Phường Việt Hưng, Hà Nội', NULL, 21.068128, 105.904665, 'actual'),
@@ -619,15 +632,35 @@ FROM (VALUES
   (NULL, 'Vinaphone', 'Viễn thông', '171, Phố Mai Hắc Đế, Lê Đại Hành, Hai Bà Trưng, Hà Nội', NULL, 21.009284, 105.850762, 'actual'),
   (NULL, 'Vinaphone', 'Viễn thông', '22, Phố Đông Các, Ô Chợ Dừa, Đống Đa, Hà Nội', NULL, 21.018356, 105.828967, 'actual'),
   (NULL, 'Vinaphone', 'Viễn thông', '297, Phố Tây Sơn, Ngã Tư Sở, Đống Đa, Hà Nội', NULL, 21.004291, 105.822217, 'actual'),
-  (NULL, 'VNPT Mỹ Đức', 'Viễn thông', 'Phố Đại Đồng, Xã Mỹ Đức, Hà Nội', NULL, 20.686017, 105.744421, 'actual')
-) AS v(tax_code, name, industry, address, area_code, lat, lon, source_type)
+  (NULL, 'VNPT Mỹ Đức', 'Viễn thông', 'Phố Đại Đồng, Xã Mỹ Đức, Hà Nội', NULL, 20.686017, 105.744421, 'actual');
+
+-- 1. Cập nhật địa chỉ / ngành cho các dòng đã tồn tại (khớp theo name + lat + lon)
+UPDATE companies AS c
+SET
+  industry = s.industry,
+  address = s.address,
+  source_type = s.source_type
+FROM tmp_companies_seed AS s
+WHERE c.name = s.name
+  AND c.lat = s.lat
+  AND c.lon = s.lon;
+
+-- 2. Chèn thêm các dòng chưa có trong bảng
+INSERT INTO companies (tax_code, name, industry, address, area_code, lat, lon, source_type)
+SELECT s.tax_code, s.name, s.industry, s.address, s.area_code, s.lat, s.lon, s.source_type
+FROM tmp_companies_seed AS s
 WHERE NOT EXISTS (
   SELECT 1
-  FROM companies existing
-  WHERE existing.name = v.name
-    AND existing.lat = v.lat
-    AND existing.lon = v.lon
+  FROM companies AS c
+  WHERE c.name = s.name
+    AND c.lat = s.lat
+    AND c.lon = s.lon
 );
+
+COMMIT;
+
+-- Kiểm tra nhanh sau khi chạy:
+-- SELECT COUNT(*) AS tong_cong_ty, COUNT(address) AS co_dia_chi FROM companies;
 
 -- ============================================================
 -- GHÉP KHÔNG GIAN TỰ ĐỘNG area_code (chạy sau khi Người 1 nạp 126 xã/phường)
