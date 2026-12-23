@@ -1,0 +1,12 @@
+Xây dựng hệ thống Market Research như sau:
+Mỗi nhóm chọn 1  tỉnh trong 34 tỉnh thành Việt Nam
+Hệ thống gồm các lớp dữ liệu sau:
+
+Địa giới hành chính của tỉnh mình chọn
+Các xã/phường trong tỉnh đó
+Hệ thống đường phố ngõ ngách trong tỉnh
+Hệ thống PoI trong địa bàn 
+Dân số phân bố theo phường/xã
+Các công ty trong tỉnh (thu thập tọa độ)
+
+Hiển thị trực quan trên bản đồ sử dụng WeMap SDK
