@@ -1,10 +1,31 @@
-# Hệ thống Market Research trên nền tảng WeMap SDK
+# CafeSpot Hanoi — Hệ thống Market Research trên WeMap SDK
 
-Ứng dụng web hỗ trợ phân tích thị trường và đề xuất khu vực tiềm năng (mở quán cà phê / bán lẻ SME) tại **TP. Hà Nội (126 xã/phường mới)**, hiển thị trực quan **6 lớp dữ liệu** trên **WeMap SDK**.
+**CafeSpot Hanoi** là hệ thống hỗ trợ phân tích thị trường và đề xuất khu vực mở quán cà phê / điểm bán tiềm năng tại **TP. Hà Nội**, hiển thị trực quan **6 lớp dữ liệu không gian** trên nền tảng **WeMap SDK**.
 
 ---
 
-## 1. Công nghệ & Quy chuẩn đã chốt
+## 1. Tổng quan sản phẩm (Đối tượng, Giá trị, Quy mô & Chức năng)
+
+- **Đối tượng sử dụng:**
+  - Cá nhân chuẩn bị khởi nghiệp mở quán cà phê tại Hà Nội.
+  - Chủ cửa hàng / chuỗi F&B quy mô vừa và nhỏ (SME) đang tìm khu vực mở chi nhánh mới.
+  - Nhân sự phát triển thị trường (BD/Expansion) hoặc môi giới mặt bằng thương mại.
+- **Người dùng nhận được gì:**
+  - Thay thế việc tổng hợp dữ liệu thủ công rời rạc bằng **1 bản đồ tương tác duy nhất** (nhìn rõ *Khách hàng ở đâu – Đối thủ ở đâu – Đường vào ra sao*).
+  - Sàng lọc nhanh **Top 5 phường/xã đáng khảo sát thực địa nhất** kèm giải thích điểm số minh bạch, tiết kiệm thời gian và giảm rủi ro chọn mặt bằng theo cảm tính.
+- **Quy mô & Phạm vi:**
+  - Địa bàn: Toàn bộ **TP. Hà Nội** với **126 xã/phường mới** (cập nhật theo sắp xếp hành chính từ 01/07/2025).
+  - Dữ liệu: **6 lớp dữ liệu** (Địa giới tỉnh, 126 Xã/Phường, Đường phố & Ngõ ngách, POI, Dân số theo xã/phường, Tọa độ Công ty).
+  - Giới hạn: Phân tích ở cấp xã/phường để định hướng khảo sát thực địa; không tính giá thuê mặt bằng hay dự báo doanh thu.
+- **Chức năng chính của hệ thống:**
+  1. **Hiển thị & Bật/tắt 6 lớp dữ liệu** trên bản đồ WeMap SDK (có tô màu mật độ dân số Choropleth, phân cấp zoom đường phố/ngõ ngách, phân loại POI & Công ty).
+  2. **Tìm kiếm & Xem chi tiết phường/xã:** Tìm tên phường/xã (có dấu/không dấu), zoom tới vị trí và mở Sidebar xem dân số, nhóm tuổi 18–35, số đối thủ, số công ty và biểu đồ so sánh.
+  3. **Lọc điều kiện:** Kéo 2 thanh trượt lọc theo *Dân số tối thiểu* và *Số đối thủ tối đa*.
+  4. **Chấm điểm có trọng số & Xếp hạng Top 5:** Kéo 3 thanh ưu tiên (1–5) cho *Dân số*, *Ít đối thủ*, *Tiện ích* để tính điểm (`Weighted Scoring v1.0`), highlight Top 5 trên bản đồ và giải thích từng thành phần điểm.
+
+---
+
+## 2. Công nghệ & Quy chuẩn đã chốt
 
 Để cả nhóm tập trung giải quyết bài toán trong 2 ngày, các công nghệ và quy chuẩn sau được **chốt cố định**:
 
@@ -19,7 +40,7 @@
 
 ---
 
-## 2. Cấu trúc dự án (Chia cắt dọc — Không đụng code nhau)
+## 3. Cấu trúc dự án (Chia cắt dọc — Không đụng code nhau)
 
 ```text
 my-wemap-app/
@@ -44,7 +65,7 @@ my-wemap-app/
 
 ---
 
-## 3. Hướng dẫn cài đặt & chạy Local
+## 4. Hướng dẫn cài đặt & chạy Local
 
 > **Yêu cầu máy cá nhân:** Đã cài **Node.js** (khuyên dùng v18 hoặc v20+) và **Git**. Không cần cài PostgreSQL hay Docker.
 
@@ -81,7 +102,7 @@ Thực hiện đúng 4 bước sau:
 
 ---
 
-## 4. Xử lý các lỗi hay gặp với Supabase & `.env`
+## 5. Xử lý các lỗi hay gặp với Supabase & `.env`
 
 1. **Sửa `.env` xong nhưng web vẫn báo chưa có key hoặc vẫn hiện dữ liệu cũ:**
    - Vite chỉ đọc file `.env` lúc khởi động. Hãy bấm `Ctrl + C` tắt terminal và chạy lại `npm run dev`.
@@ -97,7 +118,7 @@ Thực hiện đúng 4 bước sau:
 
 ---
 
-## 5. Bộ lệnh dùng riêng (Command Cheat Sheet)
+## 6. Bộ lệnh dùng riêng (Command Cheat Sheet)
 
 ### Lệnh chạy & kiểm tra Code (`my-wemap-app/`)
 ```powershell
@@ -136,5 +157,5 @@ main (bản ổn định dùng để demo)
 
 ---
 
-## 6. Tài liệu phân công chi tiết
+## 7. Tài liệu phân công chi tiết
 Xem chi tiết đầu việc từng người, định dạng dữ liệu từng bảng và khung báo cáo/slide tại [`CHIA_VIEC.md`](CHIA_VIEC.md).

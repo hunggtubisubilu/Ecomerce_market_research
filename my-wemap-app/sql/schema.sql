@@ -63,6 +63,9 @@ CREATE TABLE IF NOT EXISTS companies (
 );
 
 -- Bật RLS nhưng cho phép đọc công khai (SELECT) bằng ANON_KEY cho MVP local
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON TABLE public.wards, public.roads, public.pois, public.companies TO anon, authenticated;
+
 ALTER TABLE wards ENABLE ROW LEVEL SECURITY;
 ALTER TABLE roads ENABLE ROW LEVEL SECURITY;
 ALTER TABLE pois ENABLE ROW LEVEL SECURITY;

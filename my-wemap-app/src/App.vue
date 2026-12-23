@@ -60,7 +60,45 @@ onMounted(() => {
 
   map.addControl(new wemapgl.WeStyleSelector({ selectedId: 'osm-bright' }), 'bottom-right')
   map.addControl(new wemapgl.NavigationControl(), 'bottom-right')
+  map.addControl(new wemapgl.FullscreenControl(), 'bottom-right')
+  map.addControl(
+    new wemapgl.GeolocateControl({
+      positionOptions: { enableHighAccuracy: true },
+      trackUserLocation: true,
+      showUserHeading: true,
+    }),
+    'bottom-right'
+  )
   map.addControl(new wemapgl.ScaleControl(), 'bottom-left')
+
+  // Khởi tạo Tìm kiếm địa điểm (WeGeocoder) & Chỉ đường (WeRouting) mặc định của WeMap SDK
+  const geocoderProvider = wemapgl.weGeoCoderProvider({
+    version: 2,
+    apiKey: accessToken,
+  })
+  const geocoder = new wemapgl.WeGeocoder({
+    provider: geocoderProvider,
+    language: 'vi',
+    placeholder: 'Tìm kiếm địa điểm...',
+    countries: 'vn',
+    zoom: 15,
+    flyTo: true,
+  })
+  map.addControl(geocoder, 'top-left')
+
+  const routing = new wemapgl.WeRouting({
+    provider: wemapgl.weRoutingProvider({
+      version: 2,
+      apiKey: accessToken,
+    }),
+    geoCodingProvider: geocoderProvider,
+    profile: 'driving',
+    language: 'vi',
+    alternatives: true,
+    position: 'top-left',
+    geocoder,
+  })
+  map.addControl(routing, 'top-left')
 })
 
 onBeforeUnmount(() => {
