@@ -84,8 +84,9 @@ function createPopupElement(props, callbacks = {}) {
     metaList.appendChild(row)
   }
 
-  addRow('Địa chỉ', props.address || 'Chưa cập nhật')
+  addRow('Địa chỉ', props.address || 'Chưa cập nhật trên OSM')
   if (props.tax_code) addRow('Mã số thuế', String(props.tax_code))
+  if (props.osm_id) addRow('OSM ID', String(props.osm_id))
 
   const lat = Number(props.lat)
   const lon = Number(props.lon)
@@ -93,7 +94,25 @@ function createPopupElement(props, callbacks = {}) {
     addRow('Tọa độ', `${lat.toFixed(5)}, ${lon.toFixed(5)}`)
   }
 
-  const sourceLabel = SOURCE_TYPE_LABELS[props.source_type] || props.source_type || 'Không rõ'
+  const website = typeof props.website === 'string' ? props.website.trim() : ''
+  if (/^https?:\/\//i.test(website)) {
+    const row = document.createElement('p')
+    const strong = document.createElement('strong')
+    strong.textContent = 'Website: '
+    const link = document.createElement('a')
+    link.href = website
+    link.target = '_blank'
+    link.rel = 'noopener noreferrer'
+    link.textContent = website.replace(/^https?:\/\//i, '').slice(0, 36)
+    link.style.color = '#0f766e'
+    row.appendChild(strong)
+    row.appendChild(link)
+    metaList.appendChild(row)
+  }
+
+  const sourceLabel = props.osm_id
+    ? 'OpenStreetMap (Thực tế)'
+    : SOURCE_TYPE_LABELS[props.source_type] || props.source_type || 'Không rõ'
   addRow('Nguồn', sourceLabel)
   container.appendChild(metaList)
 
@@ -223,17 +242,17 @@ export async function registerCompaniesLayer(map, callbacks = {}) {
           'step',
           ['get', 'point_count'],
           '#14b8a6',
-          5, '#0d9488',
-          12, '#0f766e',
-          25, '#115e59',
+          10, '#0d9488',
+          30, '#0f766e',
+          80, '#115e59',
         ],
         'circle-radius': [
           'step',
           ['get', 'point_count'],
           15,
-          5, 19,
-          12, 23,
-          25, 27,
+          10, 19,
+          30, 23,
+          80, 28,
         ],
         'circle-stroke-width': 2,
         'circle-stroke-color': '#ffffff',
