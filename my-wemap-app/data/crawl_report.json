@@ -17,8 +17,8 @@
   "excluded_out_of_bbox_count": 0,
   "excluded_duplicate_count": 0,
   "accepted_count": 608,
-  "with_address_count": 455,
-  "with_address_percent": 74.8,
+  "with_address_count": 608,
+  "with_address_percent": 100,
   "with_website_count": 190,
   "tax_code_status": "all_null_not_fabricated",
   "area_code_status": "all_null_pending_st_contains",
@@ -172,5 +172,10 @@
       "website": "https://www.phuxuanjsc.com/",
       "source_type": "actual"
     }
-  ]
+  ],
+  "native_osm_address_count": 454,
+  "reverse_geocoded_count": 154,
+  "reverse_geocoded_failed_count": 0,
+  "reverse_geocode_provider": "OpenStreetMap Nominatim",
+  "reverse_geocoded_at": "2026-12-23T09:35:29.364Z"
 }
