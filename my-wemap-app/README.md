@@ -113,7 +113,7 @@ Thực hiện đúng 4 bước sau:
 4. **Thành viên Data không đẩy (`INSERT`) được dữ liệu bằng script:**
    - `VITE_SUPABASE_ANON_KEY` chỉ có quyền **đọc (`SELECT`)** để bảo mật cho web.
    - Khi đẩy dữ liệu lên DB chung, team Data có 2 cách:
-     - **Cách 1 (Khuyên dùng):** Vào thẳng web Supabase → **Table Editor** → chọn bảng → **Import data from CSV** (hoặc chạy câu lệnh `INSERT` trong **SQL Editor**).
+     - **Cách 1 (Khuyên dùng):** Xuất dữ liệu thành file `.csv` (hoặc `.sql`) gửi Trưởng nhóm import trên web Supabase (**Table Editor → Import data from CSV**), hoặc Trưởng nhóm mời thành viên vào Organization trên Supabase để tự import trực tiếp.
      - **Cách 2 (Dùng script Python/Node):** Dùng `service_role` key (lấy trong *API Keys → Legacy*) hoặc `Connection string` Postgres trong script chạy 1 lần ở máy cá nhân *(tuyệt đối không đưa `service_role` key vào `.env` của web)*.
 
 ---
