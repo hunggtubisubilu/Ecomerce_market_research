@@ -1,0 +1,742 @@
+[
+  {
+    "tax_code": "0101248141",
+    "name": "Tập đoàn FPT (FPT Tower)",
+    "industry": "CNTT",
+    "address": "Số 10 Phạm Văn Bạch, Dịch Vọng, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.027048,
+    "lon": 105.787627,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100109106",
+    "name": "Tập đoàn Công nghiệp - Viễn thông Quân đội (Viettel)",
+    "industry": "Viễn thông",
+    "address": "Lô D26 Khu đô thị mới Cầu Giấy, Yên Hòa, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.030009,
+    "lon": 105.798022,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0101980147",
+    "name": "Tập đoàn CMC (CMC Tower)",
+    "industry": "CNTT",
+    "address": "Số 11 Duy Tân, Dịch Vọng Hậu, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.030493,
+    "lon": 105.786651,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0101243150",
+    "name": "Công ty Cổ phần MISA",
+    "industry": "CNTT",
+    "address": "Tòa nhà Technosoft, Ngõ 15 Duy Tân, Dịch Vọng Hậu, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.030232,
+    "lon": 105.782605,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0102026365",
+    "name": "Tổng Công ty Viễn thông MobiFone",
+    "industry": "Viễn thông",
+    "address": "Số 01 Phạm Văn Bạch, Yên Hòa, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.030009,
+    "lon": 105.798022,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0101300842",
+    "name": "Công ty Cổ phần Tập đoàn Công nghệ CMC Global",
+    "industry": "CNTT",
+    "address": "Số 11 Duy Tân, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.031139,
+    "lon": 105.783917,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0106181807",
+    "name": "Công ty Cổ phần RikkeiSoft",
+    "industry": "CNTT",
+    "address": "Tầng 21 Tòa nhà Handico, Phạm Hùng, Mễ Trì, Nam Từ Liêm, Hà Nội",
+    "area_code": null,
+    "lat": 21.016735,
+    "lon": 105.781784,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0104093672",
+    "name": "Công ty Cổ phần SmartOSC",
+    "industry": "CNTT",
+    "address": "Tòa nhà Handico, Phạm Hùng, Nam Từ Liêm, Hà Nội",
+    "area_code": null,
+    "lat": 21.016735,
+    "lon": 105.781784,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0102348905",
+    "name": "Công ty Cổ phần Tinh Vân",
+    "industry": "CNTT",
+    "address": "Tầng 8 Tòa nhà Khách sạn Thể Thao, 15 Lê Văn Thiêm, Thanh Xuân, Hà Nội",
+    "area_code": null,
+    "lat": 21.001422,
+    "lon": 105.80292,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100686209",
+    "name": "Tập đoàn Bưu chính Viễn thông Việt Nam (VNPT)",
+    "industry": "Viễn thông",
+    "address": "57 Huỳnh Thúc Kháng, Láng Hạ, Đống Đa, Hà Nội",
+    "area_code": null,
+    "lat": 21.019026,
+    "lon": 105.809024,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0102182292",
+    "name": "Công ty Cổ phần Giải pháp Thanh toán Việt Nam (VNPAY)",
+    "industry": "CNTT",
+    "address": "22 Láng Hạ, Láng Hạ, Đống Đa, Hà Nội",
+    "area_code": null,
+    "lat": 21.01575,
+    "lon": 105.813947,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100233583",
+    "name": "Ngân hàng TMCP Việt Nam Thịnh Vượng (VPBank)",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "89 Láng Hạ, Láng Hạ, Đống Đa, Hà Nội",
+    "area_code": null,
+    "lat": 21.016052,
+    "lon": 105.815106,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100150619",
+    "name": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam (BIDV)",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "194 Trần Quang Khải, Lý Thái Tổ, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.029303,
+    "lon": 105.857247,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100112437",
+    "name": "Ngân hàng TMCP Ngoại thương Việt Nam (Vietcombank)",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "198 Trần Quang Khải, Lý Thái Tổ, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.028027,
+    "lon": 105.85765,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100230800",
+    "name": "Ngân hàng TMCP Kỹ thương Việt Nam (Techcombank)",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "Số 6 Quang Trung, Trần Hưng Đạo, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.02489,
+    "lon": 105.847848,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100111948",
+    "name": "Ngân hàng TMCP Công Thương Việt Nam (VietinBank)",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "108 Trần Hưng Đạo, Cửa Nam, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.02453,
+    "lon": 105.848402,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100283873",
+    "name": "Ngân hàng TMCP Quân đội (MB Bank)",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "Số 18 Lê Văn Lương, Trung Hòa, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.037341,
+    "lon": 105.791091,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100108656",
+    "name": "Ngân hàng TMCP Tiên Phong (TPBank)",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "Số 57 Lý Thường Kiệt, Trần Hưng Đạo, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.02489,
+    "lon": 105.847848,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100231226",
+    "name": "Ngân hàng TMCP Hàng Hải Việt Nam (MSB)",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "54A Nguyễn Chí Thanh, Láng Thượng, Đống Đa, Hà Nội",
+    "area_code": null,
+    "lat": 21.023449,
+    "lon": 105.809327,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100106024",
+    "name": "Ngân hàng TMCP Đông Nam Á (SeABank)",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "198 Trần Quang Khải, Lý Thái Tổ, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.028027,
+    "lon": 105.85765,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100760103",
+    "name": "Công ty Cổ phần Chứng khoán SSI - Chi nhánh Hà Nội",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "1C Ngô Quyền, Lý Thái Tổ, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.028699,
+    "lon": 105.856709,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0101245486",
+    "name": "Công ty Cổ phần Chứng khoán VNDIRECT",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "Số 1 Nguyễn Thượng Hiền, Nguyễn Du, Hai Bà Trưng, Hà Nội",
+    "area_code": null,
+    "lat": 21.018868,
+    "lon": 105.8431,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100150619-BV",
+    "name": "Tập đoàn Bảo Việt",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "7 Lý Thường Kiệt, Phan Chu Trinh, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.021038,
+    "lon": 105.857156,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0101245486-TC",
+    "name": "Công ty TNHH Chứng khoán Kỹ Thương (TCBS)",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "Tầng 27-29 Tòa nhà C5 D'Capitale, 119 Trần Duy Hưng, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.006624,
+    "lon": 105.795503,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0101243150-SHB",
+    "name": "Ngân hàng TMCP Sài Gòn - Hà Nội (SHB)",
+    "industry": "Tài chính - Ngân hàng",
+    "address": "77 Trần Hưng Đạo, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.022185,
+    "lon": 105.847335,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0101248141-K",
+    "name": "Keangnam Landmark 72 (KPMG / Văn phòng)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "Phạm Hùng, Mễ Trì, Nam Từ Liêm, Hà Nội",
+    "area_code": null,
+    "lat": 21.010013,
+    "lon": 105.786309,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100234822",
+    "name": "Lotte Center Hanoi (Khối văn phòng)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "54 Liễu Giai, Cống Vị, Ba Đình, Hà Nội",
+    "area_code": null,
+    "lat": 21.03203,
+    "lon": 105.812861,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0102671977",
+    "name": "Công ty Cổ phần Vinhomes (Symphony)",
+    "industry": "Bất động sản",
+    "address": "Chu Huy Mân, Phúc Lợi, Long Biên, Hà Nội",
+    "area_code": null,
+    "lat": 21.036534,
+    "lon": 105.903586,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100109525",
+    "name": "Tập đoàn Dầu khí Việt Nam (Petrovietnam)",
+    "industry": "Sản xuất - Công nghiệp",
+    "address": "18 Láng Hạ, Thành Công, Ba Đình, Hà Nội",
+    "area_code": null,
+    "lat": 21.021315,
+    "lon": 105.812594,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100100079",
+    "name": "Tập đoàn Điện lực Việt Nam (EVN)",
+    "industry": "Sản xuất - Công nghiệp",
+    "address": "11 Cửa Bắc, Trúc Bạch, Ba Đình, Hà Nội",
+    "area_code": null,
+    "lat": 21.046325,
+    "lon": 105.838401,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100107370",
+    "name": "Tập đoàn Xăng dầu Việt Nam (Petrolimex)",
+    "industry": "Sản xuất - Công nghiệp",
+    "address": "Số 1 Khâm Thiên, Khâm Thiên, Đống Đa, Hà Nội",
+    "area_code": null,
+    "lat": 21.018811,
+    "lon": 105.834481,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100108111",
+    "name": "Tập đoàn Hòa Phát",
+    "industry": "Sản xuất - Công nghiệp",
+    "address": "66 Nguyễn Du, Hai Bà Trưng, Hà Nội",
+    "area_code": null,
+    "lat": 21.015716,
+    "lon": 105.849692,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100107524",
+    "name": "Tổng Công ty Hàng không Việt Nam (Vietnam Airlines)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "200 Nguyễn Sơn, Bồ Đề, Long Biên, Hà Nội",
+    "area_code": null,
+    "lat": 21.044625,
+    "lon": 105.881544,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100105671",
+    "name": "Tập đoàn Bưu chính (VNPost)",
+    "industry": "Viễn thông",
+    "address": "Số 5 Phạm Hùng, Mỹ Đình 2, Nam Từ Liêm, Hà Nội",
+    "area_code": null,
+    "lat": 21.027235,
+    "lon": 105.774662,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100684378",
+    "name": "Tổng Công ty Cổ phần Bưu chính Viettel (Viettel Post)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "Ngõ 15 Duy Tân, Dịch Vọng Hậu, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.033943,
+    "lon": 105.786335,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0102026365-VN",
+    "name": "VinaPhone (Trung tâm điều hành)",
+    "industry": "Viễn thông",
+    "address": "57 Huỳnh Thúc Kháng, Đống Đa, Hà Nội",
+    "area_code": null,
+    "lat": 21.019026,
+    "lon": 105.809024,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100231226-FPT",
+    "name": "FPT Software (Khu Công nghệ cao Hòa Lạc)",
+    "industry": "CNTT",
+    "address": "Đại lộ Thăng Long, Thạch Hòa, Thạch Thất, Hà Nội",
+    "area_code": null,
+    "lat": 21.056446,
+    "lon": 105.58074,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0101248141-TS",
+    "name": "Tòa nhà Capital Place (Khối văn phòng quốc tế)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "29 Liễu Giai, Ngọc Khánh, Ba Đình, Hà Nội",
+    "area_code": null,
+    "lat": 21.031905,
+    "lon": 105.81398,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100109911",
+    "name": "Tòa nhà Geleximco",
+    "industry": "Bất động sản",
+    "address": "36 Hoàng Cầu, Ô Chợ Dừa, Đống Đa, Hà Nội",
+    "area_code": null,
+    "lat": 21.018211,
+    "lon": 105.824007,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0100107777",
+    "name": "Tập đoàn T&T Group",
+    "industry": "Bất động sản",
+    "address": "2A Phạm Sư Mạnh, Phan Chu Trinh, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.021124,
+    "lon": 105.859148,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0101112233",
+    "name": "Tập đoàn BRG",
+    "industry": "Bất động sản",
+    "address": "198 Trần Quang Khải, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.028027,
+    "lon": 105.85765,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0102345678",
+    "name": "Tập đoàn Sun Group (Văn phòng Hà Nội)",
+    "industry": "Bất động sản",
+    "address": "13 Hai Bà Trưng, Tràng Tiền, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.023282,
+    "lon": 105.855195,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0102998877",
+    "name": "Tập đoàn Sunshine Group",
+    "industry": "Bất động sản",
+    "address": "Khu đô thị Nam Thăng Long, Xuân Đỉnh, Bắc Từ Liêm, Hà Nội",
+    "area_code": null,
+    "lat": 21.069249,
+    "lon": 105.78594,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0103112244",
+    "name": "Công ty Cổ phần Đầu tư Hải Phát",
+    "industry": "Bất động sản",
+    "address": "Tòa nhà CT2 The Pride, Tố Hữu, La Khê, Hà Đông, Hà Nội",
+    "area_code": null,
+    "lat": 20.963832,
+    "lon": 105.766809,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0103223355",
+    "name": "Công ty Cổ phần CenLand",
+    "industry": "Bất động sản",
+    "address": "137 Nguyễn Ngọc Vũ, Trung Hòa, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.010697,
+    "lon": 105.809462,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0103334466",
+    "name": "Công ty Cổ phần Tập đoàn Ecopark (VP Hà Nội)",
+    "industry": "Bất động sản",
+    "address": "Số 25 Lý Thường Kiệt, Phan Chu Trinh, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.021124,
+    "lon": 105.859148,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0103445577",
+    "name": "Công ty TNHH Shopee Việt Nam (VP Hà Nội)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "Tòa nhà Capital Place, 29 Liễu Giai, Ba Đình, Hà Nội",
+    "area_code": null,
+    "lat": 21.031905,
+    "lon": 105.81398,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0103556688",
+    "name": "Công ty TNHH Grab (VP Hà Nội)",
+    "industry": "CNTT",
+    "address": "Tòa nhà Kim Khí Thăng Long, 01 Lương Yên, Hai Bà Trưng, Hà Nội",
+    "area_code": null,
+    "lat": 21.011368,
+    "lon": 105.861565,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0103667799",
+    "name": "Công ty Cổ phần VinSmart / VinFast (VP Times City)",
+    "industry": "Sản xuất - Công nghiệp",
+    "address": "458 Minh Khai, Vĩnh Tuy, Hai Bà Trưng, Hà Nội",
+    "area_code": null,
+    "lat": 21.018808,
+    "lon": 105.86205,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0103778800",
+    "name": "Công ty Cổ phần Sữa Việt Nam (Vinamilk - CN Hà Nội)",
+    "industry": "Sản xuất - Công nghiệp",
+    "address": "Tòa nhà Handi Resco, 521 Kim Mã, Ba Đình, Hà Nội",
+    "area_code": null,
+    "lat": 21.032481,
+    "lon": 105.828645,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0103889911",
+    "name": "Tập đoàn TH (TH True Milk)",
+    "industry": "Sản xuất - Công nghiệp",
+    "address": "Số 6 Quang Trung, Trần Hưng Đạo, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.02489,
+    "lon": 105.847848,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0103990022",
+    "name": "Công ty Cổ phần Giáo dục Apax / Văn phòng Egroup",
+    "industry": "Giáo dục - Đào tạo",
+    "address": "Tòa nhà 25T1 Hoàng Đạo Thúy, Trung Hòa, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.037341,
+    "lon": 105.791091,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0104001133",
+    "name": "Tổ hợp Giáo dục FPT (FPT Education)",
+    "industry": "Giáo dục - Đào tạo",
+    "address": "Số 8 Tôn Thất Thuyết, Mỹ Đình 2, Nam Từ Liêm, Hà Nội",
+    "area_code": null,
+    "lat": 21.027235,
+    "lon": 105.774662,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0104112244",
+    "name": "Công ty Cổ phần Topica Edtech Group",
+    "industry": "Giáo dục - Đào tạo",
+    "address": "75 Phương Mai, Phương Mai, Đống Đa, Hà Nội",
+    "area_code": null,
+    "lat": 21.003356,
+    "lon": 105.836618,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0104223355",
+    "name": "Đài Truyền hình Việt Nam (VTV)",
+    "industry": "Truyền thông",
+    "address": "43 Nguyễn Chí Thanh, Giảng Võ, Ba Đình, Hà Nội",
+    "area_code": null,
+    "lat": 21.025761,
+    "lon": 105.813065,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0104334466",
+    "name": "Thông tấn xã Việt Nam (TTXVN)",
+    "industry": "Truyền thông",
+    "address": "Số 5 Lý Thường Kiệt, Phan Chu Trinh, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.021124,
+    "lon": 105.859148,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0104445577",
+    "name": "Công ty Cổ phần Truyền thông VCCorp",
+    "industry": "Truyền thông",
+    "address": "Số 1 Nguyễn Huy Tưởng, Thanh Xuân Trung, Thanh Xuân, Hà Nội",
+    "area_code": null,
+    "lat": 20.989213,
+    "lon": 105.809648,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0104556688",
+    "name": "Công ty Cổ phần Quảng cáo và Hội chợ Thương mại (Vinexad)",
+    "industry": "Truyền thông",
+    "address": "9 Đinh Lễ, Tràng Tiền, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.025709,
+    "lon": 105.854122,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0104667799",
+    "name": "Trung tâm Thương mại Royal City (Khối văn phòng)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "72A Nguyễn Trãi, Thượng Đình, Thanh Xuân, Hà Nội",
+    "area_code": null,
+    "lat": 21.003124,
+    "lon": 105.816661,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0104778800",
+    "name": "Tòa nhà Charmvit Tower",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "117 Trần Duy Hưng, Trung Hòa, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.005228,
+    "lon": 105.798888,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0104889911",
+    "name": "Tòa nhà Hapulico Complex",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "Số 1 Nguyễn Huy Tưởng, Thanh Xuân Trung, Thanh Xuân, Hà Nội",
+    "area_code": null,
+    "lat": 20.989213,
+    "lon": 105.809648,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0104990022",
+    "name": "Tòa nhà Indochina Plaza Hanoi (IPH)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "241 Xuân Thủy, Dịch Vọng Hậu, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.036178,
+    "lon": 105.782269,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0105001133",
+    "name": "Tòa nhà Leadvisors Tower",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "643 Phạm Văn Đồng, Cổ Nhuế 1, Bắc Từ Liêm, Hà Nội",
+    "area_code": null,
+    "lat": 21.049951,
+    "lon": 105.782521,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0105112244",
+    "name": "Tòa nhà Mê Linh Point (VP Hà Nội - Melia / CornerStone)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "16 Phan Chu Trinh, Phan Chu Trinh, Hoàn Kiếm, Hà Nội",
+    "area_code": null,
+    "lat": 21.019648,
+    "lon": 105.857539,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0105223355",
+    "name": "Tòa nhà Sun Grand City Ancora (Khối văn phòng)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "Số 3 Lương Yên, Bạch Đằng, Hai Bà Trưng, Hà Nội",
+    "area_code": null,
+    "lat": 21.011021,
+    "lon": 105.862792,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0105334466",
+    "name": "Tòa nhà Somerset West Point",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "Số 2 Tây Hồ, Quảng An, Tây Hồ, Hà Nội",
+    "area_code": null,
+    "lat": 21.064122,
+    "lon": 105.821871,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0105445577",
+    "name": "Khu văn phòng Syrena Tower (Xuân Diệu)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "51 Xuân Diệu, Quảng An, Tây Hồ, Hà Nội",
+    "area_code": null,
+    "lat": 21.06394,
+    "lon": 105.828082,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0105556688",
+    "name": "Trung tâm Thương mại AEON Mall Long Biên (Văn phòng)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "27 Cổ Linh, Long Biên, Hà Nội",
+    "area_code": null,
+    "lat": 21.027123,
+    "lon": 105.899959,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0105667799",
+    "name": "Tòa nhà Linh Đàm HH (Khối dịch vụ - thương mại)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "Nguyễn Hữu Thọ, Hoàng Liệt, Hoàng Mai, Hà Nội",
+    "area_code": null,
+    "lat": 20.958674,
+    "lon": 105.82409,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0105778800",
+    "name": "Khu văn phòng Gamuda Gardens",
+    "industry": "Bất động sản",
+    "address": "Trần Phú, Hoàng Mai, Hà Nội",
+    "area_code": null,
+    "lat": 20.832786,
+    "lon": 105.670738,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0105889911",
+    "name": "Trung tâm Thương mại Hồ Gươm Plaza (Khối văn phòng)",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "102 Trần Phú, Mộ Lao, Hà Đông, Hà Nội",
+    "area_code": null,
+    "lat": 20.979451,
+    "lon": 105.785679,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0105990022",
+    "name": "Tòa nhà Discovery Complex",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "302 Cầu Giấy, Dịch Vọng, Cầu Giấy, Hà Nội",
+    "area_code": null,
+    "lat": 21.0353,
+    "lon": 105.794528,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0106001133",
+    "name": "Tòa nhà Mipec Tower",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "229 Tây Sơn, Ngã Tư Sở, Đống Đa, Hà Nội",
+    "area_code": null,
+    "lat": 21.006878,
+    "lon": 105.822905,
+    "source_type": "actual"
+  },
+  {
+    "tax_code": "0106112244",
+    "name": "Tòa nhà Lancaster Hanoi",
+    "industry": "Thương mại - Dịch vụ",
+    "address": "20 Núi Trúc, Giảng Võ, Ba Đình, Hà Nội",
+    "area_code": null,
+    "lat": 21.028636,
+    "lon": 105.823502,
+    "source_type": "actual"
+  }
+]

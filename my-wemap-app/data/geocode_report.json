@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-12-23T08:47:11.060Z",
+  "hanoi_bbox": {
+    "minLat": 20.56,
+    "maxLat": 21.39,
+    "minLon": 105.28,
+    "maxLon": 106.03
+  },
+  "total_input_rows": 77,
+  "accepted_count": 74,
+  "rejected_count": 3,
+  "acceptance_rate_percent": 96.1,
+  "provider_breakdown": {
+    "osm-nominatim": 74
+  },
+  "industry_breakdown": {
+    "CNTT": 10,
+    "Viễn thông": 5,
+    "Tài chính - Ngân hàng": 14,
+    "Thương mại - Dịch vụ": 21,
+    "Bất động sản": 10,
+    "Sản xuất - Công nghiệp": 7,
+    "Giáo dục - Đào tạo": 3,
+    "Truyền thông": 4
+  },
+  "rejected_rows": [
+    {
+      "tax_code": "0100107518",
+      "name": "Tập đoàn Vingroup",
+      "address": "Số 7 Đường Bằng Lăng 1, Khu đô thị Vinhomes Riverside, Long Biên, Hà Nội",
+      "reason": "geocode_not_found"
+    },
+    {
+      "tax_code": "OUTLIER-01",
+      "name": "Công ty Kiểm thử Ngoài Hà Nội (TP.HCM)",
+      "address": "227 Nguyễn Văn Cừ, Quận 5, TP. Hồ Chí Minh",
+      "lat": 10.76262,
+      "lon": 106.682015,
+      "provider": "osm-nominatim",
+      "matched_label": "Trường Đại học Khoa học Tự nhiên - ĐHQG Thành phố Hồ Chí Minh - Cơ sở 1, 227, Đường Nguyễn Văn Cừ, Khu phố 16, Phường Chợ Quán, Thành phố Hồ Chí Minh, 70000, Việt Nam",
+      "reason": "out_of_hanoi_bbox"
+    },
+    {
+      "tax_code": "OUTLIER-02",
+      "name": "Công ty Kiểm thử Địa chỉ Không Tồn Tại",
+      "address": "ZZZ_KhongTonTai_99999, Hành tinh Sao Hỏa",
+      "reason": "geocode_not_found"
+    }
+  ]
+}
