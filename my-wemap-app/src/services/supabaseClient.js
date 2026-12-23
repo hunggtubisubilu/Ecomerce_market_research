@@ -26,13 +26,16 @@ export async function fetchTable(tableName, query = 'select=*') {
   }
 
   const url = `${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/${tableName}?${query}`
-  const response = await fetch(url, {
-    headers: {
-      apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-      'Content-Type': 'application/json',
-    },
-  })
+  const headers = {
+    apikey: SUPABASE_ANON_KEY,
+    'Content-Type': 'application/json',
+  }
+  // Chỉ gửi header Authorization Bearer nếu là legacy JWT anon key (bắt đầu bằng eyJ)
+  if (SUPABASE_ANON_KEY.startsWith('eyJ')) {
+    headers.Authorization = `Bearer ${SUPABASE_ANON_KEY}`
+  }
+
+  const response = await fetch(url, { headers })
 
   if (!response.ok) {
     const text = await response.text()

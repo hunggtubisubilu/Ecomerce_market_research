@@ -1,104 +1,38 @@
 <script setup>
-import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { onMounted, onBeforeUnmount, reactive, ref } from 'vue'
 import wemapgl from 'wemap-gl-js'
+import { registerAllLayers, toggleLayerVisibility } from './layers'
+import { rankWards } from './services/scoring'
 
 const mapElement = ref(null)
 const mapError = ref('')
 const mapStatus = ref('Đang tải bản đồ...')
-const geocoderEngine = ref('wemap')
-const routingEngine = ref('wemap')
+const selectedWard = ref(null)
+const topWards = ref([])
+const layerState = reactive({
+  wards: true,
+  roads: true,
+  pois: true,
+  companies: true,
+})
 let map
-let geocoder
-let routing
-let styleSelector
-let navigationControl
-let fullscreenControl
-let geolocateControl
-let scaleControl
 
-function removeSearchControls() {
+function handleToggleLayer(key) {
   if (!map) return
-
-  if (routing) {
-    map.removeControl(routing)
-    routing = undefined
-  }
-  if (geocoder) {
-    map.removeControl(geocoder)
-    geocoder = undefined
-  }
-}
-
-function getGeocoderProvider(engine) {
-  if (engine === 'nominatim') {
-    return wemapgl.nominatim()
-  }
-  if (engine === 'photon') {
-    return wemapgl.photon()
-  }
-
-  return wemapgl.weGeoCoderProvider({
-    version: 2,
-    apiKey: import.meta.env.VITE_WEMAP_ACCESS_TOKEN,
-  })
-}
-
-function getRoutingProvider(engine) {
-  if (engine === 'graphhopper') {
-    return wemapgl.graphhopper({
-      apiKey: import.meta.env.VITE_GRAPHHOPPER_API_KEY,
-    })
-  }
-  if (engine === 'valhalla') {
-    return wemapgl.valhalla({
-      apiKey: import.meta.env.VITE_VALHALLA_API_KEY,
-    })
-  }
-
-  return wemapgl.weRoutingProvider({
-    version: 2,
-    apiKey: import.meta.env.VITE_WEMAP_ACCESS_TOKEN,
-  })
-}
-
-function rebuildSearchControls() {
-  removeSearchControls()
-  if (!map) return
-
-  geocoder = new wemapgl.WeGeocoder({
-    provider: getGeocoderProvider(geocoderEngine.value),
-    language: 'vi',
-    placeholder: 'Tìm kiếm địa điểm...',
-    countries: 'vn',
-    zoom: 15,
-    flyTo: true,
-  })
-  map.addControl(geocoder, 'top-left')
-
-  routing = new wemapgl.WeRouting({
-    provider: getRoutingProvider(routingEngine.value),
-    geoCodingProvider: getGeocoderProvider(geocoderEngine.value),
-    profile: 'driving',
-    language: 'vi',
-    alternatives: true,
-    position: 'top-left',
-    geocoder,
-  })
-  map.addControl(routing, 'top-left')
-  mapStatus.value = `Đang dùng tìm kiếm ${geocoderEngine.value} và routing ${routingEngine.value}`
+  toggleLayerVisibility(map, key, layerState[key])
 }
 
 onMounted(() => {
   const accessToken = import.meta.env.VITE_WEMAP_ACCESS_TOKEN
   if (!accessToken) {
-    mapError.value = 'Chưa cấu hình VITE_WEMAP_ACCESS_TOKEN.'
+    mapError.value = 'Chưa cấu hình VITE_WEMAP_ACCESS_TOKEN trong .env.'
     return
   }
 
   map = new wemapgl.Map({
     accessToken,
     container: mapElement.value,
-    center: [105.8542, 21.0285],
+    center: [105.825, 21.0285],
     zoom: 12,
   })
 
@@ -107,29 +41,26 @@ onMounted(() => {
       mapError.value = `Không tải được bản đồ: ${event.error.message}`
     }
   })
-  map.on('load', () => {
-    mapStatus.value = 'Bản đồ đã sẵn sàng'
+
+  map.on('load', async () => {
+    mapStatus.value = 'Đang nạp dữ liệu các lớp...'
+    try {
+      const { wards, pois, companies } = await registerAllLayers(map, {
+        onSelectWard: (wardProps) => {
+          selectedWard.value = wardProps
+        },
+      })
+      const ranking = rankWards(wards)
+      topWards.value = ranking.results
+      mapStatus.value = `Sẵn sàng: ${wards.length} phường/xã, ${pois.length} POI, ${companies.length} công ty`
+    } catch (err) {
+      mapError.value = `Lỗi nạp dữ liệu: ${err.message}`
+    }
   })
 
-  styleSelector = new wemapgl.WeStyleSelector({
-    selectedId: 'osm-bright',
-  })
-  navigationControl = new wemapgl.NavigationControl()
-  fullscreenControl = new wemapgl.FullscreenControl()
-  geolocateControl = new wemapgl.GeolocateControl({
-    positionOptions: { enableHighAccuracy: true },
-    trackUserLocation: true,
-    showUserHeading: true,
-  })
-  scaleControl = new wemapgl.ScaleControl()
-
-  map.addControl(styleSelector, 'bottom-right')
-  map.addControl(navigationControl, 'bottom-right')
-  map.addControl(fullscreenControl, 'bottom-right')
-  map.addControl(geolocateControl, 'bottom-right')
-  map.addControl(scaleControl, 'bottom-left')
-
-  rebuildSearchControls()
+  map.addControl(new wemapgl.WeStyleSelector({ selectedId: 'osm-bright' }), 'bottom-right')
+  map.addControl(new wemapgl.NavigationControl(), 'bottom-right')
+  map.addControl(new wemapgl.ScaleControl(), 'bottom-left')
 })
 
 onBeforeUnmount(() => {
@@ -140,23 +71,24 @@ onBeforeUnmount(() => {
 <template>
   <div ref="mapElement" id="map"></div>
 
-  <section class="engine-panel" aria-label="Chọn engine bản đồ">
-    <label>
-      Tìm kiếm
-      <select v-model="geocoderEngine" @change="rebuildSearchControls">
-        <option value="wemap">WeMap</option>
-        <option value="nominatim">Nominatim</option>
-        <option value="photon">Photon</option>
-      </select>
-    </label>
-    <label>
-      Chỉ đường
-      <select v-model="routingEngine" @change="rebuildSearchControls">
-        <option value="wemap">WeMap</option>
-        <option value="graphhopper">GraphHopper</option>
-        <option value="valhalla">Valhalla</option>
-      </select>
-    </label>
+  <section class="engine-panel" style="flex-direction: column; max-width: 260px;" aria-label="Điều khiển lớp dữ liệu">
+    <strong style="color: #111;">Lớp dữ liệu (6 lớp)</strong>
+    <label><input type="checkbox" v-model="layerState.wards" @change="handleToggleLayer('wards')" /> Xã/Phường & Dân số</label>
+    <label><input type="checkbox" v-model="layerState.roads" @change="handleToggleLayer('roads')" /> Đường phố & Ngõ ngách</label>
+    <label><input type="checkbox" v-model="layerState.pois" @change="handleToggleLayer('pois')" /> POI (Đối thủ & Tiện ích)</label>
+    <label><input type="checkbox" v-model="layerState.companies" @change="handleToggleLayer('companies')" /> Công ty</label>
+
+    <div v-if="topWards.length" style="border-top: 1px solid #eee; padding-top: 6px; margin-top: 4px;">
+      <strong style="color: #111;">Top đề xuất:</strong>
+      <div v-for="item in topWards" :key="item.area_code" style="font-size: 12px; color: #334155; margin-top: 2px;">
+        #{{ item.rank }} {{ item.name }} ({{ item.totalScore }}đ)
+      </div>
+    </div>
+
+    <div v-if="selectedWard" style="border-top: 1px solid #eee; padding-top: 6px; margin-top: 4px; font-size: 12px; color: #1e293b;">
+      <strong>{{ selectedWard.name }}</strong><br />
+      Dân số: {{ selectedWard.population_total ?? 'N/A' }} | Đối thủ: {{ selectedWard.competitor_count ?? 0 }}
+    </div>
   </section>
 
   <p class="map-status">{{ mapStatus }}</p>

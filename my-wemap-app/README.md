@@ -27,7 +27,7 @@ my-wemap-app/
 │   └── schema.sql               # Script tạo 4 bảng + dữ liệu mẫu 3 phường (chạy 1 lần trên Supabase)
 ├── src/
 │   ├── services/
-│   │   ├── supabaseClient.js    # Client đọc DB chung (có fallback dữ liệu mẫu nếu chưa cấu hình .env)
+│   │   ├── supabaseClient.js    # Client đọc DB chung (hỗ trợ cả Publishable key & Legacy anon key)
 │   │   └── scoring.js           # Công thức Weighted Scoring v1.0
 │   ├── layers/                  # MỖI THÀNH VIÊN PHỤ TRÁCH 1 FILE RIÊNG
 │   │   ├── index.js             # Đăng ký & bật/tắt chung các layer
@@ -44,32 +44,69 @@ my-wemap-app/
 
 ---
 
-## 3. Hướng dẫn cài đặt & chạy Local (5 phút)
+## 3. Hướng dẫn cài đặt & chạy Local
 
-### Bước 1: Thiết lập DB chung (Chỉ 1 người làm 1 lần duy nhất)
+> **Yêu cầu máy cá nhân:** Đã cài **Node.js** (khuyên dùng v18 hoặc v20+) và **Git**. Không cần cài PostgreSQL hay Docker.
+
+### Phần A — Dành cho Trưởng nhóm (Chỉ làm 1 lần duy nhất)
 1. Tạo 1 project miễn phí tại [Supabase](https://supabase.com/).
-2. Vào **SQL Editor** → copy toàn bộ nội dung file [`sql/schema.sql`](sql/schema.sql) → bấm **Run**.
-   - Lệnh này tự động tạo 4 bảng (`wards`, `roads`, `pois`, `companies`), bật quyền đọc công khai (`SELECT`) và nạp sẵn **3 phường mẫu** để team UI/Scoring code ngay mà không phải chờ dữ liệu thật.
-3. Vào **Project Settings → API** lấy `Project URL` (`VITE_SUPABASE_URL`) và `anon public key` (`VITE_SUPABASE_ANON_KEY`).
-4. Tạo file `.env` hoàn chỉnh (gồm `VITE_WEMAP_ACCESS_TOKEN` + 2 key Supabase) và gửi riêng cho các thành viên trong nhóm *(không commit `.env` lên Git)*.
+2. Vào **SQL Editor** (menu bên trái) → copy toàn bộ nội dung file [`sql/schema.sql`](sql/schema.sql) → bấm **Run**.
+   - Lệnh này tạo 4 bảng (`wards`, `roads`, `pois`, `companies`), bật RLS cho phép đọc công khai (`SELECT`) và nạp sẵn **3 phường mẫu** để team UI/Scoring code ngay.
+3. Lấy 2 thông tin kết nối trên giao diện Supabase mới:
+   - Bấm nút **`Connect`** màu xanh ở thanh trên cùng → chọn tab **`App Frameworks`** → lấy `Project URL` (`VITE_SUPABASE_URL`) và key (`VITE_SUPABASE_ANON_KEY`).
+   - *(Hoặc vào **Project Settings → API Keys**, copy `Publishable key` hoặc sang tab `Legacy anon, service_role API keys` copy `anon public`).*
+4. Tạo file `.env` hoàn chỉnh (gồm `VITE_WEMAP_ACCESS_TOKEN`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) và gửi riêng cho 4 thành viên trong nhóm *(không commit `.env` lên Git)*.
 
-### Bước 2: Clone & Chạy cho tất cả thành viên
-```powershell
-git clone <url-repo-cua-nhom>
-cd my-wemap-app
+### Phần B — Dành cho thành viên khác khi `git clone` về
 
-# Copy file .env được trưởng nhóm gửi vào thư mục my-wemap-app/
-npm install
-npm run dev
-```
-Mở đường dẫn `http://localhost:5173` trên trình duyệt để kiểm tra bản đồ WeMap.
+> **Thành viên clone về có cần migrate hay chạy lại `schema.sql` không?**
+> **KHÔNG!** Vì cả nhóm dùng chung **1 Database Supabase trên Cloud** mà Trưởng nhóm đã tạo bảng và chạy `schema.sql` sẵn rồi. Bạn **không** tự tạo Supabase riêng và **không** chạy lại migrate; chỉ cần dán đúng file `.env` dùng chung là kết nối thẳng vào DB của nhóm.
 
-> **Lưu ý:** Nếu chưa kịp dán `.env` Supabase, ứng dụng vẫn tự động dùng bộ dữ liệu mẫu tích hợp sẵn trong các file `src/layers/*.js` để không bị lỗi khi phát triển độc lập.
+Thực hiện đúng 4 bước sau:
+1. Clone repo và đi vào thư mục dự án:
+   ```powershell
+   git clone <url-repo-cua-nhom>
+   cd my-wemap-app
+   ```
+2. Xin file `.env` từ Trưởng nhóm và dán vào thư mục `my-wemap-app/` (cùng cấp với `package.json`).
+3. Cài thư viện:
+   ```powershell
+   npm install
+   ```
+4. Chạy ứng dụng:
+   ```powershell
+   npm run dev
+   ```
+   Mở `http://localhost:5173` trên trình duyệt. Nếu thấy bản đồ Hà Nội kèm 3 phường mẫu và góc dưới hiện `Sẵn sàng: 3 phường/xã, 3 POI, 2 công ty` là đã kết nối thành công với DB chung.
 
 ---
 
-## 4. Quy trình Git Branch chuẩn cho nhóm 5 người
+## 4. Xử lý các lỗi hay gặp với Supabase & `.env`
 
+1. **Sửa `.env` xong nhưng web vẫn báo chưa có key hoặc vẫn hiện dữ liệu cũ:**
+   - Vite chỉ đọc file `.env` lúc khởi động. Hãy bấm `Ctrl + C` tắt terminal và chạy lại `npm run dev`.
+2. **Lỗi `401 Unauthorized` / `Invalid JWT`:**
+   - Kiểm tra lại `VITE_SUPABASE_ANON_KEY` trong `.env` xem có bị thừa dấu cách hoặc xuống dòng khi copy không.
+3. **Lỗi `403` / `permission denied` hoặc API trả về mảng rỗng `[]` dù trong bảng đã có dữ liệu:**
+   - Bảng trên Supabase đang bật RLS nhưng thiếu Policy cho phép đọc. Trưởng nhóm vào **SQL Editor** chạy lại phần `CREATE POLICY "Public read ..."` trong [`sql/schema.sql`](sql/schema.sql).
+4. **Thành viên Data không đẩy (`INSERT`) được dữ liệu bằng script:**
+   - `VITE_SUPABASE_ANON_KEY` chỉ có quyền **đọc (`SELECT`)** để bảo mật cho web.
+   - Khi đẩy dữ liệu lên DB chung, team Data có 2 cách:
+     - **Cách 1 (Khuyên dùng):** Vào thẳng web Supabase → **Table Editor** → chọn bảng → **Import data from CSV** (hoặc chạy câu lệnh `INSERT` trong **SQL Editor**).
+     - **Cách 2 (Dùng script Python/Node):** Dùng `service_role` key (lấy trong *API Keys → Legacy*) hoặc `Connection string` Postgres trong script chạy 1 lần ở máy cá nhân *(tuyệt đối không đưa `service_role` key vào `.env` của web)*.
+
+---
+
+## 5. Bộ lệnh dùng riêng (Command Cheat Sheet)
+
+### Lệnh chạy & kiểm tra Code (`my-wemap-app/`)
+```powershell
+npm run dev      # Chạy server local để dev & xem bản đồ tại http://localhost:5173
+npm run build    # Kiểm tra đóng gói production (chạy trước khi push code để chắc chắn không lỗi)
+npm run preview  # Xem thử bản build production
+```
+
+### Lệnh Git theo quy trình nhánh của nhóm
 ```text
 main (bản ổn định dùng để demo)
  └── dev (nhánh tích hợp chung)
@@ -80,13 +117,24 @@ main (bản ổn định dùng để demo)
       └── feat/ui-scoring-report (Người 5)
 ```
 
-**Quy tắc phối hợp:**
-1. Luôn tạo nhánh mới từ `dev`: `git checkout -b feat/<ten-nhanh> origin/dev`.
-2. Chỉ sửa code trong file/thư mục được phân công (tránh sửa chéo `App.vue` gây conflict).
-3. Trước khi đẩy code hoặc ghép vào `dev`, luôn chạy `npm run build` để đảm bảo không lỗi cú pháp.
-4. Cuối mỗi buổi (Trưa Ngày 1, Tối Ngày 1, Trưa Ngày 2), mọi người tạo Pull Request vào `dev` và `git pull origin dev` về nhánh mình.
+- **Tạo nhánh riêng lần đầu (từ `dev`):**
+  ```powershell
+  git fetch origin
+  git checkout -b feat/<ten-nhanh-cua-ban> origin/dev
+  ```
+- **Đồng bộ code mới nhất của nhóm về nhánh mình (làm mỗi cuối buổi):**
+  ```powershell
+  git pull origin dev
+  ```
+- **Đẩy code của mình lên để tạo Pull Request vào `dev`:**
+  ```powershell
+  npm run build
+  git add .
+  git commit -m "feat: mo ta ngan gon viec da lam"
+  git push -u origin feat/<ten-nhanh-cua-ban>
+  ```
 
 ---
 
-## 5. Tài liệu phân công chi tiết
+## 6. Tài liệu phân công chi tiết
 Xem chi tiết đầu việc từng người, định dạng dữ liệu từng bảng và khung báo cáo/slide tại [`CHIA_VIEC.md`](CHIA_VIEC.md).
