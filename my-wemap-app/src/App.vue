@@ -1,14 +1,21 @@
 <script setup>
 import { onMounted, onBeforeUnmount, reactive, ref } from 'vue'
 import wemapgl from 'wemap-gl-js'
+import WardsPanel from './components/WardsPanel.vue'
 import { registerAllLayers, toggleLayerVisibility } from './layers'
+import { focusWardOnMap, queryWardEntities } from './layers/wardsLayer'
 import { rankWards } from './services/scoring'
 
 const mapElement = ref(null)
 const mapError = ref('')
 const mapStatus = ref('Đang tải bản đồ...')
 const selectedWard = ref(null)
+const wardQueryStats = ref(null)
 const topWards = ref([])
+const allWards = ref([])
+const allPois = ref([])
+const allCompanies = ref([])
+
 const layerState = reactive({
   wards: true,
   roads: true,
@@ -16,6 +23,16 @@ const layerState = reactive({
   companies: true,
 })
 let map
+
+function selectWard(ward) {
+  selectedWard.value = ward
+  wardQueryStats.value = queryWardEntities(ward, allPois.value, allCompanies.value)
+}
+
+function handlePickWard(ward) {
+  focusWardOnMap(map, ward)
+  selectWard(ward)
+}
 
 function handleToggleLayer(key) {
   if (!map) return
@@ -46,10 +63,13 @@ onMounted(() => {
     mapStatus.value = 'Đang nạp dữ liệu các lớp...'
     try {
       const { wards, pois, companies } = await registerAllLayers(map, {
-        onSelectWard: (wardProps) => {
-          selectedWard.value = wardProps
+        onSelectWard: (ward) => {
+          selectWard(ward)
         },
       })
+      allWards.value = wards
+      allPois.value = pois
+      allCompanies.value = companies
       const ranking = rankWards(wards)
       topWards.value = ranking.results
       mapStatus.value = `Sẵn sàng: ${wards.length} phường/xã, ${pois.length} POI, ${companies.length} công ty`
@@ -109,8 +129,16 @@ onBeforeUnmount(() => {
 <template>
   <div ref="mapElement" id="map"></div>
 
-  <section class="engine-panel" style="flex-direction: column; max-width: 260px;" aria-label="Điều khiển lớp dữ liệu">
-    <strong style="color: #111;">Lớp dữ liệu (6 lớp)</strong>
+  <section class="engine-panel" style="flex-direction: column; width: 270px; text-align: left;" aria-label="Điều khiển lớp dữ liệu">
+    <strong style="color: #111;">CafeSpot Hanoi — Lớp dữ liệu</strong>
+
+    <WardsPanel
+      :wards="allWards"
+      :selected-ward="selectedWard"
+      :ward-query-stats="wardQueryStats"
+      @select-ward="handlePickWard"
+    />
+
     <label><input type="checkbox" v-model="layerState.wards" @change="handleToggleLayer('wards')" /> Xã/Phường & Dân số</label>
     <label><input type="checkbox" v-model="layerState.roads" @change="handleToggleLayer('roads')" /> Đường phố & Ngõ ngách</label>
     <label><input type="checkbox" v-model="layerState.pois" @change="handleToggleLayer('pois')" /> POI (Đối thủ & Tiện ích)</label>
@@ -118,14 +146,14 @@ onBeforeUnmount(() => {
 
     <div v-if="topWards.length" style="border-top: 1px solid #eee; padding-top: 6px; margin-top: 4px;">
       <strong style="color: #111;">Top đề xuất:</strong>
-      <div v-for="item in topWards" :key="item.area_code" style="font-size: 12px; color: #334155; margin-top: 2px;">
+      <div
+        v-for="item in topWards"
+        :key="item.area_code"
+        @click="handlePickWard(item.ward)"
+        style="font-size: 12px; color: #334155; margin-top: 3px; cursor: pointer;"
+      >
         #{{ item.rank }} {{ item.name }} ({{ item.totalScore }}đ)
       </div>
-    </div>
-
-    <div v-if="selectedWard" style="border-top: 1px solid #eee; padding-top: 6px; margin-top: 4px; font-size: 12px; color: #1e293b;">
-      <strong>{{ selectedWard.name }}</strong><br />
-      Dân số: {{ selectedWard.population_total ?? 'N/A' }} | Đối thủ: {{ selectedWard.competitor_count ?? 0 }}
     </div>
   </section>
 

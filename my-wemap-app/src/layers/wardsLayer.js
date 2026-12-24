@@ -1,8 +1,22 @@
 import { fetchTable, rowsToPolygonFeatureCollection } from '../services/supabaseClient'
+import {
+  filterPointsInPolygon,
+  getGeometryBounds,
+  normalizeVietnamese,
+} from '../services/spatialQuery'
 
 const SOURCE_ID = 'wards-source'
 const FILL_LAYER_ID = 'wards-fill-layer'
 const LINE_LAYER_ID = 'wards-line-layer'
+const SELECTED_LAYER_ID = 'wards-selected-layer'
+
+export const POPULATION_LEGEND = [
+  { label: 'Thiếu dữ liệu (NULL)', color: '#cbd5e1' },
+  { label: '< 15.000 dân', color: '#bae6fd' },
+  { label: '15.000 – 30.000', color: '#38bdf8' },
+  { label: '30.000 – 45.000', color: '#0284c7' },
+  { label: '> 45.000 dân', color: '#0369a1' },
+]
 
 const SAMPLE_WARDS = [
   {
@@ -55,6 +69,8 @@ const SAMPLE_WARDS = [
 /**
  * Người 1 phụ trách file này:
  * - Lớp Địa giới Tỉnh + 126 Xã/Phường + Tô màu Dân số (Choropleth)
+ * - Tìm kiếm phường/xã (có dấu & không dấu) + flyTo/fitBounds
+ * - Truy vấn theo Polygon phường
  */
 export async function registerWardsLayer(map, onSelectWard) {
   const rows = (await fetchTable('wards', 'select=*')) || SAMPLE_WARDS
@@ -71,14 +87,17 @@ export async function registerWardsLayer(map, onSelectWard) {
       source: SOURCE_ID,
       paint: {
         'fill-color': [
-          'interpolate',
-          ['linear'],
-          ['coalesce', ['get', 'population_total'], 0],
-          0, '#e5e7eb',
-          15000, '#bae6fd',
-          30000, '#38bdf8',
-          45000, '#0284c7',
-          60000, '#0369a1',
+          'case',
+          ['==', ['get', 'population_total'], null],
+          '#cbd5e1',
+          [
+            'step',
+            ['get', 'population_total'],
+            '#bae6fd',
+            15000, '#38bdf8',
+            30000, '#0284c7',
+            45000, '#0369a1',
+          ],
         ],
         'fill-opacity': 0.55,
       },
@@ -97,20 +116,82 @@ export async function registerWardsLayer(map, onSelectWard) {
     })
   }
 
+  if (!map.getLayer(SELECTED_LAYER_ID)) {
+    map.addLayer({
+      id: SELECTED_LAYER_ID,
+      type: 'line',
+      source: SOURCE_ID,
+      filter: ['==', ['get', 'area_code'], ''],
+      paint: {
+        'line-color': '#f59e0b',
+        'line-width': 3.5,
+      },
+    })
+  }
+
+  map.on('mouseenter', FILL_LAYER_ID, () => {
+    map.getCanvas().style.cursor = 'pointer'
+  })
+  map.on('mouseleave', FILL_LAYER_ID, () => {
+    map.getCanvas().style.cursor = ''
+  })
+
   if (typeof onSelectWard === 'function') {
     map.on('click', FILL_LAYER_ID, (e) => {
       const feature = e.features?.[0]
-      if (feature?.properties) {
-        onSelectWard(feature.properties)
+      if (!feature?.properties?.area_code) return
+      const fullWard = rows.find((w) => w.area_code === feature.properties.area_code) || {
+        ...feature.properties,
+        geometry: feature.geometry,
       }
+      highlightWard(map, fullWard.area_code)
+      onSelectWard(fullWard)
     })
   }
 
   return rows
 }
 
+export function highlightWard(map, areaCode) {
+  if (map?.getLayer(SELECTED_LAYER_ID)) {
+    map.setFilter(SELECTED_LAYER_ID, ['==', ['get', 'area_code'], areaCode || ''])
+  }
+}
+
+export function focusWardOnMap(map, ward) {
+  if (!map || !ward) return
+  highlightWard(map, ward.area_code)
+  const bounds = getGeometryBounds(ward.geometry)
+  if (bounds) {
+    map.fitBounds(bounds, { padding: 60, maxZoom: 15, duration: 800 })
+  }
+}
+
+export function searchWards(wards, keyword) {
+  const q = normalizeVietnamese(keyword)
+  if (!q) return []
+  return (wards || [])
+    .filter((w) => normalizeVietnamese(w.name).includes(q) || normalizeVietnamese(w.area_code).includes(q))
+    .slice(0, 8)
+}
+
+/**
+ * Truy vấn theo Polygon: Thống kê toàn bộ POI & Công ty nằm trong ranh giới phường.
+ */
+export function queryWardEntities(ward, pois = [], companies = []) {
+  if (!ward?.geometry) {
+    return { poisInside: [], cafesInside: [], amenitiesInside: [], companiesInside: [] }
+  }
+  const poisInside = filterPointsInPolygon(pois, ward.geometry)
+  const companiesInside = filterPointsInPolygon(companies, ward.geometry)
+  const cafesInside = poisInside.filter((p) => p.category === 'cafe')
+  const amenitiesInside = poisInside.filter((p) => p.category !== 'cafe')
+  return { poisInside, cafesInside, amenitiesInside, companiesInside }
+}
+
 export function setWardsVisibility(map, visible) {
   const value = visible ? 'visible' : 'none'
   if (map.getLayer(FILL_LAYER_ID)) map.setLayoutProperty(FILL_LAYER_ID, 'visibility', value)
   if (map.getLayer(LINE_LAYER_ID)) map.setLayoutProperty(LINE_LAYER_ID, 'visibility', value)
+  if (map.getLayer(SELECTED_LAYER_ID)) map.setLayoutProperty(SELECTED_LAYER_ID, 'visibility', value)
 }
