@@ -17,9 +17,11 @@ const allPois = ref([])
 const allCompanies = ref([])
 
 const layerState = reactive({
+  province: true,
   wards: true,
   roads: true,
   pois: true,
+  population: true,
   companies: true,
 })
 let map
@@ -139,10 +141,12 @@ onBeforeUnmount(() => {
       @select-ward="handlePickWard"
     />
 
-    <label><input type="checkbox" v-model="layerState.wards" @change="handleToggleLayer('wards')" /> Xã/Phường & Dân số</label>
-    <label><input type="checkbox" v-model="layerState.roads" @change="handleToggleLayer('roads')" /> Đường phố & Ngõ ngách</label>
-    <label><input type="checkbox" v-model="layerState.pois" @change="handleToggleLayer('pois')" /> POI (Đối thủ & Tiện ích)</label>
-    <label><input type="checkbox" v-model="layerState.companies" @change="handleToggleLayer('companies')" /> Công ty</label>
+    <label><input type="checkbox" v-model="layerState.province" @change="handleToggleLayer('province')" /> 1. Địa giới Tỉnh Hà Nội</label>
+    <label><input type="checkbox" v-model="layerState.wards" @change="handleToggleLayer('wards')" /> 2. Các Xã/Phường (126)</label>
+    <label><input type="checkbox" v-model="layerState.roads" @change="handleToggleLayer('roads')" /> 3. Đường phố & Ngõ ngách</label>
+    <label><input type="checkbox" v-model="layerState.pois" @change="handleToggleLayer('pois')" /> 4. Hệ thống PoI</label>
+    <label><input type="checkbox" v-model="layerState.population" @change="handleToggleLayer('population')" /> 5. Dân số theo Xã/Phường</label>
+    <label><input type="checkbox" v-model="layerState.companies" @change="handleToggleLayer('companies')" /> 6. Các Công ty</label>
 
     <div v-if="topWards.length" style="border-top: 1px solid #eee; padding-top: 6px; margin-top: 4px;">
       <strong style="color: #111;">Top đề xuất:</strong>

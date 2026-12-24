@@ -6,6 +6,7 @@ import {
 } from '../services/spatialQuery'
 
 const SOURCE_ID = 'wards-source'
+const PROVINCE_LAYER_ID = 'province-line-layer'
 const FILL_LAYER_ID = 'wards-fill-layer'
 const LINE_LAYER_ID = 'wards-line-layer'
 const SELECTED_LAYER_ID = 'wards-selected-layer'
@@ -104,6 +105,19 @@ export async function registerWardsLayer(map, onSelectWard) {
     })
   }
 
+  if (!map.getLayer(PROVINCE_LAYER_ID)) {
+    map.addLayer({
+      id: PROVINCE_LAYER_ID,
+      type: 'line',
+      source: SOURCE_ID,
+      paint: {
+        'line-color': '#0f172a',
+        'line-width': 2.2,
+        'line-opacity': 0.35,
+      },
+    })
+  }
+
   if (!map.getLayer(LINE_LAYER_ID)) {
     map.addLayer({
       id: LINE_LAYER_ID,
@@ -189,9 +203,18 @@ export function queryWardEntities(ward, pois = [], companies = []) {
   return { poisInside, cafesInside, amenitiesInside, companiesInside }
 }
 
+export function setProvinceVisibility(map, visible) {
+  const value = visible ? 'visible' : 'none'
+  if (map.getLayer(PROVINCE_LAYER_ID)) map.setLayoutProperty(PROVINCE_LAYER_ID, 'visibility', value)
+}
+
 export function setWardsVisibility(map, visible) {
   const value = visible ? 'visible' : 'none'
-  if (map.getLayer(FILL_LAYER_ID)) map.setLayoutProperty(FILL_LAYER_ID, 'visibility', value)
   if (map.getLayer(LINE_LAYER_ID)) map.setLayoutProperty(LINE_LAYER_ID, 'visibility', value)
   if (map.getLayer(SELECTED_LAYER_ID)) map.setLayoutProperty(SELECTED_LAYER_ID, 'visibility', value)
+}
+
+export function setPopulationVisibility(map, visible) {
+  const value = visible ? 'visible' : 'none'
+  if (map.getLayer(FILL_LAYER_ID)) map.setLayoutProperty(FILL_LAYER_ID, 'visibility', value)
 }

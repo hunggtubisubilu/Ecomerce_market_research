@@ -1,10 +1,15 @@
-import { registerWardsLayer, setWardsVisibility } from './wardsLayer'
+import {
+  registerWardsLayer,
+  setPopulationVisibility,
+  setProvinceVisibility,
+  setWardsVisibility,
+} from './wardsLayer'
 import { registerRoadsLayer, setRoadsVisibility } from './roadsLayer'
 import { registerPoiLayer, setPoiVisibility } from './poiLayer'
 import { registerCompaniesLayer, setCompaniesVisibility } from './companiesLayer'
 
 /**
- * Điểm tích hợp chung cho cả 4 module layer.
+ * Điểm tích hợp chung cho cả 6 lớp dữ liệu theo Description.txt.
  * App.vue chỉ cần gọi registerAllLayers(map, { onSelectWard }) sau sự kiện map.on('load').
  */
 export async function registerAllLayers(map, callbacks = {}) {
@@ -20,8 +25,14 @@ export async function registerAllLayers(map, callbacks = {}) {
 
 export function toggleLayerVisibility(map, layerKey, visible) {
   switch (layerKey) {
+    case 'province':
+      setProvinceVisibility(map, visible)
+      break
     case 'wards':
       setWardsVisibility(map, visible)
+      break
+    case 'population':
+      setPopulationVisibility(map, visible)
       break
     case 'roads':
       setRoadsVisibility(map, visible)
