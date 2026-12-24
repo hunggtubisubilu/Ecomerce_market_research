@@ -372,3 +372,309 @@ code {
     border-right-color: var(--border);
   }
 }
+
+/* ===== Người 4: Popup Công ty & Bảng Điểm ghim khảo sát ===== */
+.company-popup {
+  font: 12.5px/1.4 system-ui, -apple-system, sans-serif;
+  color: #1e293b;
+  min-width: 210px;
+}
+
+.company-popup-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.company-popup-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.company-popup-badge {
+  align-self: flex-start;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ccfbf1;
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.company-popup-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 8px;
+}
+
+.company-popup-meta p {
+  margin: 0;
+  color: #334155;
+}
+
+.company-popup-actions {
+  display: flex;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.company-popup-btn {
+  flex: 1;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: 600 11.5px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.company-popup-btn--pin {
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #c2410c;
+}
+
+.company-popup-btn--pin:hover {
+  background: #ffedd5;
+}
+
+.company-popup-btn--route {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.company-popup-btn--route:hover {
+  background: #115e59;
+}
+
+.survey-panel {
+  position: fixed;
+  right: 12px;
+  bottom: 42px;
+  z-index: 2;
+  width: 280px;
+  max-height: 46vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  font: 12.5px/1.35 system-ui, -apple-system, sans-serif;
+  color: #1e293b;
+  overflow: hidden;
+}
+
+.survey-panel-header {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.survey-panel-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: #f0fdfa;
+  border: 0;
+  color: #0f766e;
+  font: 700 12.5px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.survey-panel-chevron {
+  font-size: 13px;
+}
+
+.survey-panel-body {
+  padding: 9px 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.survey-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.survey-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.survey-select {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+}
+
+.survey-actions-row {
+  flex-direction: row;
+  gap: 6px;
+}
+
+.survey-btn {
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  font: 600 11.5px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.survey-btn--primary {
+  flex: 1;
+  background: #ea580c;
+  border-color: #ea580c;
+  color: #ffffff;
+}
+
+.survey-btn--primary.is-active {
+  background: #9a3412;
+  border-color: #9a3412;
+}
+
+.survey-btn--ghost {
+  background: #ffffff;
+  color: #334155;
+}
+
+.survey-feedback {
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  color: #065f46;
+  font-size: 11.5px;
+}
+
+.survey-pins-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.survey-empty {
+  margin: 0;
+  padding: 8px;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.survey-pin-card {
+  padding: 7px 8px;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #ea580c;
+  border-radius: 6px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.survey-pin-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.survey-pin-index {
+  flex-shrink: 0;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #ffedd5;
+  color: #c2410c;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.survey-pin-name {
+  font-size: 12px;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.survey-pin-stats {
+  margin: 0;
+  font-size: 11px;
+  color: #475569;
+}
+
+.survey-note-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 11.5px;
+}
+
+.survey-pin-actions {
+  display: flex;
+  gap: 4px;
+}
+
+.survey-mini-btn {
+  flex: 1;
+  padding: 4px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #1e293b;
+  font: 600 11px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.survey-mini-btn--route {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+.survey-mini-btn--danger {
+  color: #b91c1c;
+  border-color: #fecaca;
+  background: #fef2f2;
+}
+
+.survey-footer {
+  text-align: right;
+}
+
+.survey-clear-link {
+  border: 0;
+  background: transparent;
+  color: #b91c1c;
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .survey-panel {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    max-height: 36vh;
+  }
+}

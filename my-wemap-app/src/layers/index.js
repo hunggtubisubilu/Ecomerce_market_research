@@ -17,7 +17,10 @@ export async function registerAllLayers(map, callbacks = {}) {
     registerWardsLayer(map, callbacks.onSelectWard),
     registerRoadsLayer(map),
     registerPoiLayer(map),
-    registerCompaniesLayer(map),
+    registerCompaniesLayer(map, {
+      onPinLocation: callbacks.onPinLocation,
+      onRouteTo: callbacks.onRouteTo,
+    }),
   ])
 
   return { wards, roads, pois, companies }

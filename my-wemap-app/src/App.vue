@@ -1,12 +1,17 @@
 <script setup>
-import { onMounted, onBeforeUnmount, reactive, ref } from 'vue'
+import { onMounted, onBeforeUnmount, reactive, ref, shallowRef } from 'vue'
 import wemapgl from 'wemap-gl-js'
 import WardsPanel from './components/WardsPanel.vue'
 import { registerAllLayers, toggleLayerVisibility } from './layers'
 import { focusWardOnMap, queryWardEntities } from './layers/wardsLayer'
 import { rankWards } from './services/scoring'
+import SurveyPinsPanel from './components/SurveyPinsPanel.vue'
 
 const mapElement = ref(null)
+const surveyPanelRef = ref(null)
+const mapRef = shallowRef(null)
+const routingRef = shallowRef(null)
+const companiesList = ref([])
 const mapError = ref('')
 const mapStatus = ref('Đang tải bản đồ...')
 const selectedWard = ref(null)
@@ -68,10 +73,18 @@ onMounted(() => {
         onSelectWard: (ward) => {
           selectWard(ward)
         },
+        onPinLocation: (pinData) => {
+          surveyPanelRef.value?.addPin(pinData)
+        },
+        onRouteTo: (target) => {
+          surveyPanelRef.value?.routeTo(target)
+        },
       })
       allWards.value = wards
       allPois.value = pois
       allCompanies.value = companies
+      companiesList.value = companies
+      mapRef.value = map
       const ranking = rankWards(wards)
       topWards.value = ranking.results
       mapStatus.value = `Sẵn sàng: ${wards.length} phường/xã, ${pois.length} POI, ${companies.length} công ty`
@@ -121,6 +134,7 @@ onMounted(() => {
     geocoder,
   })
   map.addControl(routing, 'top-left')
+  routingRef.value = routing
 })
 
 onBeforeUnmount(() => {
@@ -160,6 +174,14 @@ onBeforeUnmount(() => {
       </div>
     </div>
   </section>
+
+  <SurveyPinsPanel
+    ref="surveyPanelRef"
+    :map="mapRef"
+    :routing="routingRef"
+    :companies="companiesList"
+    :companies-visible="layerState.companies"
+  />
 
   <p class="map-status">{{ mapStatus }}</p>
   <p v-if="mapError" class="map-error">{{ mapError }}</p>
