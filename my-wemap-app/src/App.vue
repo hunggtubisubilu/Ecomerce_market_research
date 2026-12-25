@@ -5,6 +5,7 @@ import WardsPanel from './components/WardsPanel.vue'
 import { registerAllLayers, toggleLayerVisibility } from './layers'
 import { focusWardOnMap, queryWardEntities } from './layers/wardsLayer'
 import { rankWards } from './services/scoring'
+import RoadsRadiusPanel from './components/RoadsRadiusPanel.vue'
 import SurveyPinsPanel from './components/SurveyPinsPanel.vue'
 
 const mapElement = ref(null)
@@ -161,6 +162,12 @@ onBeforeUnmount(() => {
     <label><input type="checkbox" v-model="layerState.pois" @change="handleToggleLayer('pois')" /> 4. Hệ thống PoI</label>
     <label><input type="checkbox" v-model="layerState.population" @change="handleToggleLayer('population')" /> 5. Dân số theo Xã/Phường</label>
     <label><input type="checkbox" v-model="layerState.companies" @change="handleToggleLayer('companies')" /> 6. Các Công ty</label>
+
+    <RoadsRadiusPanel
+      :map="mapRef"
+      :pois="allPois"
+      :companies="allCompanies"
+    />
 
     <div v-if="topWards.length" style="border-top: 1px solid #eee; padding-top: 6px; margin-top: 4px;">
       <strong style="color: #111;">Top đề xuất:</strong>

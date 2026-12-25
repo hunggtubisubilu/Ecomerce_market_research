@@ -93,3 +93,63 @@ export function normalizeVietnamese(str) {
     .toLowerCase()
     .trim()
 }
+
+/**
+ * Tính khoảng cách Haversine (mét) giữa 2 tọa độ WGS84.
+ */
+export function haversineDistanceMeters(lon1, lat1, lon2, lat2) {
+  const R = 6371000
+  const toRad = (deg) => (deg * Math.PI) / 180
+  const dLat = toRad(lat2 - lat1)
+  const dLon = toRad(lon2 - lon1)
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))
+}
+
+/**
+ * Truy vấn theo Điểm + Bán kính: Lọc các điểm nằm trong bán kính (mét) quanh (centerLon, centerLat).
+ */
+export function filterPointsWithinRadius(points, centerLon, centerLat, radiusMeters = 500) {
+  if (!Array.isArray(points) || !Number.isFinite(centerLon) || !Number.isFinite(centerLat)) {
+    return []
+  }
+  return points
+    .filter((item) => Number.isFinite(item.lon) && Number.isFinite(item.lat))
+    .map((item) => ({
+      ...item,
+      distanceMeters: Math.round(haversineDistanceMeters(centerLon, centerLat, item.lon, item.lat)),
+    }))
+    .filter((item) => item.distanceMeters <= radiusMeters)
+    .sort((a, b) => a.distanceMeters - b.distanceMeters)
+}
+
+/**
+ * Tạo GeoJSON Polygon hình tròn xấp xỉ để vẽ vùng bán kính khảo sát lên bản đồ WeMap.
+ */
+export function createCircleGeoJSON(centerLon, centerLat, radiusMeters = 500, steps = 48) {
+  const coords = []
+  const earthRadius = 6371000
+  const latRad = (centerLat * Math.PI) / 180
+  const dLat = radiusMeters / earthRadius
+  const dLon = dLat / Math.cos(latRad)
+
+  for (let i = 0; i <= steps; i++) {
+    const angle = (i / steps) * 2 * Math.PI
+    const lon = centerLon + (dLon * Math.cos(angle) * 180) / Math.PI
+    const lat = centerLat + (dLat * Math.sin(angle) * 180) / Math.PI
+    coords.push([Number(lon.toFixed(6)), Number(lat.toFixed(6))])
+  }
+
+  return {
+    type: 'FeatureCollection',
+    features: [
+      {
+        type: 'Feature',
+        properties: { radiusMeters },
+        geometry: { type: 'Polygon', coordinates: [coords] },
+      },
+    ],
+  }
+}
