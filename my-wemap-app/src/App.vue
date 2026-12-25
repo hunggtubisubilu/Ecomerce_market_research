@@ -2,9 +2,10 @@
 import { onMounted, onBeforeUnmount, reactive, ref, shallowRef } from 'vue'
 import wemapgl from 'wemap-gl-js'
 import WardsPanel from './components/WardsPanel.vue'
+import ScoringPanel from './components/ScoringPanel.vue'
+import WardSidebar from './components/WardSidebar.vue'
 import { registerAllLayers, toggleLayerVisibility } from './layers'
 import { focusWardOnMap, queryWardEntities } from './layers/wardsLayer'
-import { rankWards } from './services/scoring'
 import RoadsRadiusPanel from './components/RoadsRadiusPanel.vue'
 import PoiFilterPanel from './components/PoiFilterPanel.vue'
 import SurveyPinsPanel from './components/SurveyPinsPanel.vue'
@@ -18,7 +19,6 @@ const mapError = ref('')
 const mapStatus = ref('Đang tải bản đồ...')
 const selectedWard = ref(null)
 const wardQueryStats = ref(null)
-const topWards = ref([])
 const allWards = ref([])
 const allPois = ref([])
 const allCompanies = ref([])
@@ -87,8 +87,6 @@ onMounted(() => {
       allCompanies.value = companies
       companiesList.value = companies
       mapRef.value = map
-      const ranking = rankWards(wards)
-      topWards.value = ranking.results
       mapStatus.value = `Sẵn sàng: ${wards.length} phường/xã, ${pois.length} POI, ${companies.length} công ty`
     } catch (err) {
       mapError.value = `Lỗi nạp dữ liệu: ${err.message}`
@@ -147,7 +145,7 @@ onBeforeUnmount(() => {
 <template>
   <div ref="mapElement" id="map"></div>
 
-  <section class="engine-panel" style="flex-direction: column; width: 270px; text-align: left;" aria-label="Điều khiển lớp dữ liệu">
+  <section class="engine-panel" style="flex-direction: column; width: 270px; max-height: calc(100vh - 24px); overflow-y: auto; text-align: left;" aria-label="Điều khiển lớp dữ liệu">
     <strong style="color: #111;">CafeSpot Hanoi — Lớp dữ liệu</strong>
 
     <WardsPanel
@@ -170,19 +168,19 @@ onBeforeUnmount(() => {
       :companies="allCompanies"
     />
     <PoiFilterPanel :map="mapRef" :pois="allPois" />
-
-    <div v-if="topWards.length" style="border-top: 1px solid #eee; padding-top: 6px; margin-top: 4px;">
-      <strong style="color: #111;">Top đề xuất:</strong>
-      <div
-        v-for="item in topWards"
-        :key="item.area_code"
-        @click="handlePickWard(item.ward)"
-        style="font-size: 12px; color: #334155; margin-top: 3px; cursor: pointer;"
-      >
-        #{{ item.rank }} {{ item.name }} ({{ item.totalScore }}đ)
-      </div>
-    </div>
+    <ScoringPanel
+      :map="mapRef"
+      :wards="allWards"
+      @select-ward="handlePickWard"
+    />
   </section>
+
+  <WardSidebar
+    :ward="selectedWard"
+    :all-wards="allWards"
+    :query-stats="wardQueryStats"
+    @close="selectedWard = null"
+  />
 
   <SurveyPinsPanel
     ref="surveyPanelRef"
