@@ -6,6 +6,7 @@ import { registerAllLayers, toggleLayerVisibility } from './layers'
 import { focusWardOnMap, queryWardEntities } from './layers/wardsLayer'
 import { rankWards } from './services/scoring'
 import RoadsRadiusPanel from './components/RoadsRadiusPanel.vue'
+import PoiFilterPanel from './components/PoiFilterPanel.vue'
 import SurveyPinsPanel from './components/SurveyPinsPanel.vue'
 
 const mapElement = ref(null)
@@ -168,6 +169,7 @@ onBeforeUnmount(() => {
       :pois="allPois"
       :companies="allCompanies"
     />
+    <PoiFilterPanel :map="mapRef" :pois="allPois" />
 
     <div v-if="topWards.length" style="border-top: 1px solid #eee; padding-top: 6px; margin-top: 4px;">
       <strong style="color: #111;">Top đề xuất:</strong>
