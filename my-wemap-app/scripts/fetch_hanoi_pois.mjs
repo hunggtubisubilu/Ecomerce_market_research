@@ -8,7 +8,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const OVERPASS_URL = 'https://overpass-api.de/api/interpreter'
+const OVERPASS_MIRRORS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+]
 const BBOX = '20.92,105.72,21.09,105.92'
 
 const QUERY = `
@@ -32,15 +36,32 @@ function escapeSql(s) {
   return String(s || '').replace(/'/g, "''")
 }
 
+async function fetchOverpass(query) {
+  let lastErr = null
+  for (const endpoint of OVERPASS_MIRRORS) {
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+          Accept: 'application/json, text/plain, */*',
+          'User-Agent': 'CafeSpotHanoi/1.0 (Market Research Project)',
+        },
+        body: `data=${encodeURIComponent(query)}`,
+      })
+      if (!res.ok) throw new Error(`HTTP ${res.status} at ${endpoint}`)
+      return await res.json()
+    } catch (err) {
+      lastErr = err
+      console.warn(`   Mirror loi (${err.message}), thu mirror tiep theo...`)
+    }
+  }
+  throw lastErr
+}
+
 async function main() {
   console.log('Dang truy van POI Ha Noi tu Overpass API...')
-  const res = await fetch(OVERPASS_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: `data=${encodeURIComponent(QUERY)}`,
-  })
-  if (!res.ok) throw new Error(`Overpass HTTP ${res.status}`)
-  const data = await res.json()
+  const data = await fetchOverpass(QUERY)
 
   const seen = new Set()
   const rows = []

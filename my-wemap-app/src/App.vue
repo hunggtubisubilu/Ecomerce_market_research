@@ -2,6 +2,7 @@
 import { onMounted, onBeforeUnmount, reactive, ref, shallowRef } from 'vue'
 import wemapgl from 'wemap-gl-js'
 import WardsPanel from './components/WardsPanel.vue'
+import AuthMemberModal from './components/AuthMemberModal.vue'
 import ScoringPanel from './components/ScoringPanel.vue'
 import WardSidebar from './components/WardSidebar.vue'
 import { registerAllLayers, toggleLayerVisibility } from './layers'
@@ -147,6 +148,7 @@ onBeforeUnmount(() => {
 
   <section class="engine-panel" style="flex-direction: column; width: 270px; max-height: calc(100vh - 24px); overflow-y: auto; text-align: left;" aria-label="Điều khiển lớp dữ liệu">
     <strong style="color: #111;">CafeSpot Hanoi — Lớp dữ liệu</strong>
+    <AuthMemberModal />
 
     <WardsPanel
       :wards="allWards"
