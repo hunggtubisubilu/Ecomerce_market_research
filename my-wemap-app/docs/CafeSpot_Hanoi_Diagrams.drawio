@@ -1,0 +1,158 @@
+<mxfile host="app.diagrams.net" agent="CafeSpot Hanoi" version="24.7.17">
+  <diagram id="context-diagram" name="1. Context Diagram">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ctx-title" value="SƠ ĐỒ NGỮ CẢNH (CONTEXT DIAGRAM) - CAFESPOT HANOI" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="240" y="30" width="640" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-sys" value="0.0&#xa;Hệ thống CafeSpot Hanoi&#xa;(Phân tích thị trường mở quán cà phê)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="440" y="230" width="230" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-user" value="Chủ quán cà phê /&#xa;Chuỗi SME" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="60" y="270" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-data" value="Nguồn dữ liệu mở&#xa;(Hà Nội, OSM, Dân số)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="870" y="140" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-wemap" value="Nền tảng bản đồ số&#xa;WeMap SDK" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="870" y="380" width="190" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ctx-e1" value="Nhu cầu quán, bộ lọc, trọng số" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.25;entryX=0;entryY=0.3;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="ctx-user" target="ctx-sys"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ctx-e2" value="Bản đồ 6 lớp, Top 5, biểu đồ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.7;entryX=1;entryY=0.75;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="ctx-sys" target="ctx-user"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ctx-e3" value="126 phường, đường, POI, công ty" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;entryX=0.95;entryY=0.28;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="ctx-data" target="ctx-sys"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ctx-e4" value="Bản đồ nền, tìm địa chỉ, chỉ đường" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;entryX=0.95;entryY=0.72;strokeColor=#000000;fontSize=11;" edge="1" parent="1" source="ctx-wemap" target="ctx-sys"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="usecase-diagram" name="2. Use Case">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="uc-title" value="SƠ ĐỒ USE CASE - CAFESPOT HANOI" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="520" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-boundary" value="Hệ thống CafeSpot Hanoi" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="320" y="80" width="460" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-free" value="Khách vãng lai (Gói Free)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="170" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc-pro" value="Hội viên Pro (Chủ quán)" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="410" width="40" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uc1" value="Đăng ký, đăng nhập và chọn gói hội viên" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="390" y="120" width="320" height="55" as="geometry" /></mxCell>
+        <mxCell id="uc2" value="Xem và bật/tắt 6 lớp dữ liệu Hà Nội" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="390" y="195" width="320" height="55" as="geometry" /></mxCell>
+        <mxCell id="uc3" value="Tìm kiếm phường, xã và xem chi tiết dân số" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="390" y="270" width="320" height="55" as="geometry" /></mxCell>
+        <mxCell id="uc4" value="Chọn mô hình quán, lọc và xếp hạng Top 5" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="390" y="355" width="320" height="55" as="geometry" /></mxCell>
+        <mxCell id="uc5" value="Truy vấn vùng phường và soi bán kính 500m" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="390" y="435" width="320" height="55" as="geometry" /></mxCell>
+        <mxCell id="uc6" value="Lưu điểm ghim khảo sát và xem chỉ đường" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="390" y="515" width="320" height="55" as="geometry" /></mxCell>
+        <mxCell id="e-f1" edge="1" parent="1" source="uc-free" target="uc1" style="endArrow=none;html=1;strokeColor=#000000;" />
+        <mxCell id="e-f2" edge="1" parent="1" source="uc-free" target="uc2" style="endArrow=none;html=1;strokeColor=#000000;" />
+        <mxCell id="e-f3" edge="1" parent="1" source="uc-free" target="uc3" style="endArrow=none;html=1;strokeColor=#000000;" />
+        <mxCell id="e-p1" edge="1" parent="1" source="uc-pro" target="uc1" style="endArrow=none;html=1;strokeColor=#000000;" />
+        <mxCell id="e-p2" edge="1" parent="1" source="uc-pro" target="uc2" style="endArrow=none;html=1;strokeColor=#000000;" />
+        <mxCell id="e-p3" edge="1" parent="1" source="uc-pro" target="uc3" style="endArrow=none;html=1;strokeColor=#000000;" />
+        <mxCell id="e-p4" edge="1" parent="1" source="uc-pro" target="uc4" style="endArrow=none;html=1;strokeColor=#000000;" />
+        <mxCell id="e-p5" edge="1" parent="1" source="uc-pro" target="uc5" style="endArrow=none;html=1;strokeColor=#000000;" />
+        <mxCell id="e-p6" edge="1" parent="1" source="uc-pro" target="uc6" style="endArrow=none;html=1;strokeColor=#000000;" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="dfd-level-1" name="3. DFD Muc 1">
+    <mxGraphModel dx="1150" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="dfd-title" value="SƠ ĐỒ LUỒNG DỮ LIỆU (DFD MỨC 1) - CAFESPOT HANOI" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;" vertex="1" parent="1"><mxGeometry x="250" y="20" width="640" height="40" as="geometry" /></mxCell>
+        <mxCell id="dfd-u" value="Chủ quán cà phê" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="50" y="290" width="150" height="70" as="geometry" /></mxCell>
+        <mxCell id="p1" value="1.0 Quản lý tài khoản và hội viên" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="350" y="90" width="180" height="75" as="geometry" /></mxCell>
+        <mxCell id="p2" value="2.0 Hiển thị bản đồ 6 lớp và tìm kiếm" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="350" y="195" width="180" height="75" as="geometry" /></mxCell>
+        <mxCell id="p3" value="3.0 Lọc và chấm điểm gợi ý Top 5" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="350" y="300" width="180" height="75" as="geometry" /></mxCell>
+        <mxCell id="p4" value="4.0 Phân tích polygon và bán kính 500m" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="350" y="405" width="180" height="75" as="geometry" /></mxCell>
+        <mxCell id="p5" value="5.0 Lưu điểm ghim và chỉ đường" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="350" y="510" width="180" height="75" as="geometry" /></mxCell>
+        <mxCell id="ds1" value="D1 | Tài khoản và điểm ghim" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="760" y="105" width="260" height="45" as="geometry" /></mxCell>
+        <mxCell id="ds2" value="D2 | Kho 126 xã, phường và dân số" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="760" y="255" width="260" height="45" as="geometry" /></mxCell>
+        <mxCell id="ds3" value="D3 | Kho đường phố, POI và công ty" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="760" y="425" width="260" height="45" as="geometry" /></mxCell>
+        <mxCell id="de1" value="Đăng nhập" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="dfd-u" target="p1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="de2" value="Bản đồ 6 lớp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="p2" target="dfd-u"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="de3" value="Mô hình, trọng số" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="dfd-u" target="p3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="de4" value="Phường / điểm soi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="dfd-u" target="p4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="de5" value="Điểm ghim" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" edge="1" parent="1" source="dfd-u" target="p5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="de6" edge="1" parent="1" source="p1" target="ds1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" />
+        <mxCell id="de7" edge="1" parent="1" source="ds2" target="p2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" />
+        <mxCell id="de8" edge="1" parent="1" source="ds2" target="p3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" />
+        <mxCell id="de9" edge="1" parent="1" source="ds3" target="p2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" />
+        <mxCell id="de10" edge="1" parent="1" source="ds3" target="p4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" />
+        <mxCell id="de11" edge="1" parent="1" source="ds2" target="p4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" />
+        <mxCell id="de12" edge="1" parent="1" source="p5" target="ds1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="uml-sequence" name="4. UML Sequence">
+    <mxGraphModel dx="1100" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="seq-title" value="SƠ ĐỒ TUẦN TỰ UML - LUỒNG GỢI Ý VÀ KHẢO SÁT" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;" vertex="1" parent="1"><mxGeometry x="220" y="20" width="680" height="40" as="geometry" /></mxCell>
+        <mxCell id="sq-u" value="Chủ quán cà phê" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="80" y="80" width="130" height="500" as="geometry" /></mxCell>
+        <mxCell id="sq-ui" value="Giao diện CafeSpot" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="340" y="80" width="140" height="500" as="geometry" /></mxCell>
+        <mxCell id="sq-db" value="Kho dữ liệu Hà Nội" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="610" y="80" width="140" height="500" as="geometry" /></mxCell>
+        <mxCell id="sq-wm" value="Dịch vụ WeMap" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="870" y="80" width="140" height="500" as="geometry" /></mxCell>
+        <mxCell id="m1" value="1. Chọn mô hình, bộ lọc, trọng số" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;strokeColor=#000000;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="145" y="160" as="sourcePoint" /><mxPoint x="410" y="160" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m2" value="2. Lấy 126 xã, phường" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;strokeColor=#000000;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="410" y="200" as="sourcePoint" /><mxPoint x="680" y="200" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m3" value="3. Trả về danh sách hợp lệ" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;strokeColor=#000000;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="680" y="240" as="sourcePoint" /><mxPoint x="410" y="240" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m4" value="4. Hiển thị Top 5 và 2 biểu đồ" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;strokeColor=#000000;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="410" y="280" as="sourcePoint" /><mxPoint x="145" y="280" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m5" value="5. Chọn phường / soi 500m" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;strokeColor=#000000;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="145" y="340" as="sourcePoint" /><mxPoint x="410" y="340" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m6" value="6. Truy vấn POI, công ty trong vùng" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;strokeColor=#000000;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="410" y="380" as="sourcePoint" /><mxPoint x="680" y="380" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m7" value="7. Trả về số lượng chi tiết" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;rounded=0;strokeColor=#000000;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="680" y="420" as="sourcePoint" /><mxPoint x="410" y="420" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m8" value="8. Ghim điểm và chỉ đường" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;strokeColor=#000000;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="145" y="480" as="sourcePoint" /><mxPoint x="410" y="480" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m9" value="9. Tính lộ trình tới mặt bằng" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;strokeColor=#000000;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="410" y="515" as="sourcePoint" /><mxPoint x="940" y="515" as="targetPoint" /></mxGeometry></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="functional-decomp" name="5. Luoc do Chuc nang">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fn-root" value="HỆ THỐNG PHÂN TÍCH THỊ TRƯỜNG VÀ GỢI Ý MỞ QUÁN CÀ PHÊ TẠI HÀ NỘI" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="300" y="30" width="520" height="50" as="geometry" /></mxCell>
+        <mxCell id="fn1" value="1. Tài khoản và hội viên" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="130" width="180" height="45" as="geometry" /></mxCell>
+        <mxCell id="fn2" value="2. Bản đồ 6 lớp" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="250" y="130" width="180" height="45" as="geometry" /></mxCell>
+        <mxCell id="fn3" value="3. Truy vấn không gian" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="460" y="130" width="180" height="45" as="geometry" /></mxCell>
+        <mxCell id="fn4" value="4. Tư vấn Top 5" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="670" y="130" width="180" height="45" as="geometry" /></mxCell>
+        <mxCell id="fn5" value="5. Khảo sát thực địa" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="880" y="130" width="180" height="45" as="geometry" /></mxCell>
+        <mxCell id="fe1" edge="1" parent="1" source="fn-root" target="fn1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;" />
+        <mxCell id="fe2" edge="1" parent="1" source="fn-root" target="fn2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;" />
+        <mxCell id="fe3" edge="1" parent="1" source="fn-root" target="fn3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;" />
+        <mxCell id="fe4" edge="1" parent="1" source="fn-root" target="fn4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;" />
+        <mxCell id="fe5" edge="1" parent="1" source="fn-root" target="fn5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#000000;" />
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <diagram id="bmc-diagram" name="6. Business Model Canvas">
+    <mxGraphModel dx="1150" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bmc-t" value="BUSINESS MODEL CANVAS (BMC) - CAFESPOT HANOI" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontStyle=1;fontSize=15;" vertex="1" parent="1"><mxGeometry x="250" y="15" width="640" height="35" as="geometry" /></mxCell>
+        <mxCell id="b-kp" value="1. Đối tác chính&#xa;&#xa;- WeMap SDK&#xa;- OpenStreetMap&#xa;- vietnamese-provinces-database&#xa;- Cổng TTĐT Hà Nội&#xa;- Supabase Cloud" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=8;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="40" y="65" width="210" height="360" as="geometry" /></mxCell>
+        <mxCell id="b-ka" value="2. Hoạt động chính&#xa;&#xa;- Thu thập 6 lớp dữ liệu Hà Nội&#xa;- Vận hành bản đồ và truy vấn&#xa;- Chấm điểm gợi ý Top 5" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=8;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="250" y="65" width="210" height="180" as="geometry" /></mxCell>
+        <mxCell id="b-kr" value="3. Nguồn lực chính&#xa;&#xa;- 126 xã, phường Hà Nội&#xa;- 1.500 đường, 1.866 POI, 608 công ty&#xa;- Web Vue 3 và DB PostGIS" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=8;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="250" y="245" width="210" height="180" as="geometry" /></mxCell>
+        <mxCell id="b-vp" value="4. Giải pháp giá trị&#xa;&#xa;- Gom 6 lớp vào 1 bản đồ&#xa;- Gợi ý Top 5 theo mô hình quán&#xa;- Soi bán kính 500m&#xa;- Ghim điểm và chỉ đường thực tế" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=8;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="460" y="65" width="210" height="360" as="geometry" /></mxCell>
+        <mxCell id="b-cr" value="5. Quan hệ khách hàng&#xa;&#xa;- Tự phục vụ trên bản đồ&#xa;- Hội viên Free và Pro&#xa;- Lưu điểm ghim khảo sát" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=8;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="670" y="65" width="210" height="180" as="geometry" /></mxCell>
+        <mxCell id="b-ch" value="6. Kênh phân phối&#xa;&#xa;- Ứng dụng web CafeSpot Hanoi&#xa;- Sao chép tóm tắt khảo sát" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=8;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="670" y="245" width="210" height="180" as="geometry" /></mxCell>
+        <mxCell id="b-cs" value="7. Phân khúc khách hàng&#xa;&#xa;- Cá nhân mở quán cà phê Hà Nội&#xa;- Chuỗi đồ uống SME&#xa;- Môi giới mặt bằng" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=8;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="880" y="65" width="210" height="360" as="geometry" /></mxCell>
+        <mxCell id="b-cost" value="8. Cấu trúc chi phí&#xa;&#xa;- Chi phí API/SDK WeMap, lưu trữ Supabase, hosting web và cập nhật dữ liệu định kỳ" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=8;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="40" y="425" width="525" height="130" as="geometry" /></mxCell>
+        <mxCell id="b-rev" value="9. Dòng doanh thu&#xa;&#xa;- Gói Free (0đ) và Gói Hội viên Pro (199.000đ/tháng)&#xa;- Bán gói dữ liệu và báo cáo khảo sát khu vực" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=8;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1"><mxGeometry x="565" y="425" width="525" height="130" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
